@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Étudiante en BUT 2 R&T Cybersécurité</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#0B0D14',
+                            card: '#131722',
+                            border: '#232845',
+                            accent: '#38BDF8',
+                            rose: '#F4A2B8',
+                            rosegold: '#E5B299',
+                            purple: '#A855F7',
+                            neon: '#39ff14',
+                            light: '#f8f9fa'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 25px rgba(56, 189, 248, 0.35)',
+                        'neon-rose': '0 0 25px rgba(244, 162, 184, 0.35)',
+                        'neon-purple': '0 0 25px rgba(168, 85, 247, 0.35)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.45)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0B0D14;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(19, 23, 34, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(229, 178, 153, 0.16);
+        }
+
+        .glass-panel-hover {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-panel-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.18);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0D14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232845;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E5B299;
+        }
+
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+
+        .text-glow-cyan {
+            text-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+        }
+        .text-glow-rose {
+            text-shadow: 0 0 14px rgba(244, 162, 184, 0.55);
+        }
+
+        .scanline {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0, 0, 0, 0.3) 50%,
+                rgba(0, 0, 0, 0.3)
+            );
+            background-size: 100% 4px;
+        }
+
+        @keyframes spinGrad {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-avatar-ring {
+            animation: spinGrad 9s linear infinite;
+        }
+
+        /* Carousel Smooth Transitions */
+        .carousel-track {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Organic Passion Cards Styling */
+        .passion-card-shape-1 {
+            border-radius: 2.2rem 1rem 2.5rem 1.2rem;
+        }
+        .passion-card-shape-2 {
+            border-radius: 1.2rem 2.5rem 1rem 2.2rem;
+        }
+        .passion-card-shape-3 {
+            border-radius: 2.5rem 1.4rem 2rem 1rem;
+        }
+        .passion-card-shape-4 {
+            border-radius: 1rem 2rem 2.5rem 1.4rem;
+        }
+
+        /* Filter Pill Active State */
+        .filter-btn.active {
+            background: linear-gradient(135deg, #E5B299, #F4A2B8);
+            color: #0B0D14;
+            font-weight: 700;
+            border-color: transparent;
+            box-shadow: 0 0 18px rgba(244, 162, 184, 0.35);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-cyber-accent selection:text-black cyber-grid">
+
+    <!-- CANVAS BACKGROUND (Network Nodes Animation) -->
+    <canvas id="networkCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-40"></canvas>
+
+    <!-- FLOATING NAVBAR -->
+    <header class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-7xl">
+        <nav class="glass-panel rounded-full px-6 py-3 flex items-center justify-between shadow-2xl border border-white/10">
+            <!-- Brand / Logo -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-cyber-rosegold to-cyber-accent p-[2px] transition-transform duration-300 group-hover:scale-110">
+                    <div class="w-full h-full bg-cyber-dark rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-user-shield text-cyber-rosegold text-sm group-hover:text-cyber-accent transition-colors"></i>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold tracking-tight text-white group-hover:text-cyber-rosegold transition-colors">MANEL AMRANI</span>
+                    <span class="text-[10px] font-mono text-cyber-accent tracking-widest uppercase">BUT 2 R&T | CYBER</span>
+                </div>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-cyber-rosegold transition-colors py-1">À Propos</a>
+                <a href="#skills" class="hover:text-cyber-rosegold transition-colors py-1">Compétences</a>
+                <a href="#projects" class="hover:text-cyber-rosegold transition-colors py-1">Projets</a>
+                <a href="#passions" class="hover:text-cyber-rosegold transition-colors py-1">Passions</a>
+                <a href="#terminal" class="hover:text-cyber-accent transition-colors py-1 font-mono text-xs text-cyber-accent bg-cyber-accent/10 px-3 py-1.5 rounded-full border border-cyber-accent/30"><i class="fa-solid fa-terminal mr-1"></i> Lab Cyber</a>
+            </div>
+
+            <!-- CTA / Contact & CV -->
+            <div class="hidden md:flex items-center gap-3">
+                <button onclick="downloadCV()" class="px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase glass-panel border border-cyber-accent/40 text-cyber-accent hover:bg-cyber-accent hover:text-cyber-dark transition-all duration-300 flex items-center gap-2">
+                    <i class="fa-solid fa-download"></i> Mon CV
+                </button>
+                <a href="#contact" class="px-5 py-2 rounded-full text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-cyber-rosegold to-cyber-rose text-cyber-dark hover:shadow-neon-rose transition-all duration-300 transform hover:-translate-y-0.5">
+                    Contact
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobileMenuBtn" class="lg:hidden text-slate-300 hover:text-white text-xl p-2 focus:outline-none" aria-label="Menu">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden lg:hidden mt-3 glass-panel rounded-2xl p-6 flex-col gap-4 border border-white/10 shadow-2xl">
+            <a href="#about" class="mobile-link text-slate-300 hover:text-cyber-rosegold font-medium text-base">À Propos</a>
+            <a href="#skills" class="mobile-link text-slate-300 hover:text-cyber-rosegold font-medium text-base">Compétences & Logiciels</a>
+            <a href="#projects" class="mobile-link text-slate-300 hover:text-cyber-rosegold font-medium text-base">Mes 12 Projets</a>
+            <a href="#passions" class="mobile-link text-slate-300 hover:text-cyber-rosegold font-medium text-base">Mes Passions</a>
+            <a href="#terminal" class="mobile-link font-mono text-cyber-accent flex items-center gap-2"><i class="fa-solid fa-terminal"></i> Console Cyber</a>
+            <button onclick="downloadCV()" class="w-full text-center py-3 rounded-xl border border-cyber-accent text-cyber-accent font-bold font-mono">
+                <i class="fa-solid fa-download mr-2"></i> Télécharger CV (PDF)
+            </button>
+            <a href="#contact" class="mobile-link w-full text-center py-3 rounded-xl bg-gradient-to-r from-cyber-rosegold to-cyber-rose text-cyber-dark font-bold">Me Contacter</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <main class="relative z-10 pt-28 px-4 md:px-8 max-w-7xl mx-auto space-y-28 pb-20">
+
+        <!-- 1. SECTION HERO avec Grande Photo de Profil -->
+        <section id="hero" class="min-h-[82vh] flex flex-col justify-center relative pt-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Left Main Hero Area -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyber-rosegold/10 border border-cyber-rosegold/30 text-cyber-rosegold text-xs font-mono tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-cyber-accent animate-ping"></span>
+                        <span>ÉTUDIANTE EN 2ÈME ANNÉE BUT R&T • SPÉCIALITÉ CYBER</span>
+                    </div>
+
+                    <!-- HERO CONTENT WITH LARGE PROFILE PHOTO PLACEHOLDER -->
+                    <div class="flex flex-col sm:flex-row items-center sm:items-center gap-7 pt-2">
+                        <!-- Profile Photo Ring (w-52 h-52) -->
+                        <div class="relative group shrink-0">
+                            <div class="absolute -inset-2.5 rounded-full bg-gradient-to-r from-cyber-rosegold via-cyber-accent to-cyber-purple blur-xl opacity-80 group-hover:opacity-100 transition duration-500 animate-avatar-ring"></div>
+                            <div class="relative w-48 h-48 sm:w-52 sm:h-52 rounded-full p-[4px] bg-cyber-dark">
+                                <div class="w-full h-full rounded-full overflow-hidden bg-cyber-card border-2 border-white/20 relative flex items-center justify-center">
+                                    <!-- Remplace le src par le chemin vers ta propre photo -->
+                                    <img src="manel.png" alt="Photo de profil - Étudiante Cybersécurité" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-cyber-dark/85 via-transparent to-transparent"></div>
+                                    <span class="absolute bottom-3 text-[11px] font-mono font-bold text-cyber-accent bg-black/75 px-3.5 py-1 rounded-full border border-cyber-accent/40 shadow-lg">MANEL AMRANI</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Title Block -->
+                        <div class="space-y-3 text-center sm:text-left">
+                            <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+                                Salut, moi c'est <br>
+                                <span class="bg-gradient-to-r from-cyber-rosegold via-cyber-rose to-cyber-accent bg-clip-text text-transparent text-glow-rose italic">
+                                    Manel AMRANI
+                                </span>
+                            </h1>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-sm font-mono text-rose-300 tracking-wide">
+                            Étudiante en BUT 2 Réseaux & Télécommunications — Parcours Cybersécurité
+                        </p>
+                        <p class="leading-relaxed text-slate-300">
+                            J’ai choisi les Réseaux et Télécommunications par pure <strong class="text-rose-300 font-semibold">passion</strong>,<br>
+                            Pour décrypter les flux du monde et chaque <strong class="text-rose-300 font-semibold">connexion</strong>.<br>
+                            Alliant pratique, code et architectures de <strong class="text-rose-300 font-semibold">demain</strong>,<br>
+                            La <strong class="text-rose-300 font-semibold">cybersécurité</strong> trace désormais mon chemin.
+                        </p>
+                    </div>
+                        
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#projects" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-cyber-rosegold to-cyber-rose text-cyber-dark font-bold text-sm shadow-neon-rose hover:scale-105 transition-all">
+                            Découvrir mes Projets <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                        </a>
+                        <button onclick="downloadCV()" class="px-6 py-3.5 rounded-full glass-panel hover:bg-white/10 text-white font-mono text-sm border border-cyber-accent/40 hover:border-cyber-accent transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-file-arrow-down text-cyber-accent"></i> Télécharger CV
+                        </button>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-5 border-t border-slate-800/80">
+                        <div class="glass-panel p-4 rounded-2xl text-center border border-white/5">
+                            <div class="text-xl sm:text-2xl font-bold text-cyber-accent font-mono">BUT 2</div>
+                            <div class="text-[11px] text-slate-400 mt-1">Spécialité Cyber</div>
+                        </div>
+                        <div class="glass-panel p-4 rounded-2xl text-center border border-white/5">
+                            <div class="text-xl sm:text-2xl font-bold text-cyber-rosegold font-mono">12 PROJETS</div>
+                            <div class="text-[11px] text-slate-400 mt-1">SAÉ, Thales & Lab</div>
+                        </div>
+                        <div class="glass-panel p-4 rounded-2xl text-center border border-white/5">
+                            <div class="text-xl sm:text-2xl font-bold text-cyber-purple font-mono">STAGE</div>
+                            <div class="text-[11px] text-slate-400 mt-1">Recherche Active</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Terminal Preview Card -->
+                <div class="lg:col-span-5 relative">
+                    <div class="absolute -top-10 -right-10 w-72 h-72 bg-cyber-purple/20 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-10 -left-10 w-72 h-72 bg-cyber-accent/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="glass-panel rounded-3xl p-6 border border-cyber-accent/30 shadow-neon-cyan space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                                <span class="text-xs font-mono text-slate-400 ml-2">manel@cyber-sec:~</span>
+                            </div>
+                            <span class="text-[10px] font-mono text-cyber-neon bg-cyber-neon/10 px-2.5 py-0.5 rounded-full">ONLINE</span>
+                        </div>
+
+                        <div class="font-mono text-xs space-y-2.5 text-slate-300">
+                            <p><span class="text-cyber-rosegold">$</span> whoami</p>
+                           <div class="font-sans text-[13px] leading-relaxed text-slate-300 space-y-1 mt-1">
+                            <p>
+                                <span class="font-semibold bg-gradient-to-r from-rose-300 to-purple-300 bg-clip-text text-transparent">Curieuse, courageuse et aventurière</span>,<br>
+                                    Trois mots pour définir ma manière.
+                            </p>
+                            <p>
+                                <br>Sociable, je cultive mon ouverture entre 
+                                <span class="font-semibold bg-gradient-to-r from-rose-300 to-purple-300 bg-clip-text text-transparent">livres, voyages et belles rencontres</span>,
+                            </p>
+                            <p>
+                                Guidée par le sens et l'intensité du 
+                                <span class="font-semibold bg-gradient-to-r from-rose-300 to-purple-300 bg-clip-text text-transparent">sport</span> 
+                                pour repousser mes limites,
+                            </p>
+                            <p>
+                                De la course à l'escalade, chaque défi quotidien nourrit ma 
+                                <span class="font-semibold bg-gradient-to-r from-rose-300 to-cyan-300 bg-clip-text text-transparent">réussite</span>.
+                            </p>
+                        </div>
+                              
+                        <div class="pt-2 flex justify-end">
+                            <a href="#terminal" class="text-xs font-mono text-cyber-accent hover:underline flex items-center gap-1.5">
+                                Ouvrir la console interactive <i class="fa-solid fa-arrow-down"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 2. SECTION "À PROPOS" — CARROUSEL INTERACTIF (3 CARTES DÉFILANTES) -->
+        <section id="about" class="space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="space-y-2">
+                    <span class="text-cyber-rosegold font-mono text-xs uppercase tracking-widest">// Identité & Ambitions</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">À Propos de Moi</h2>
+                </div>
+
+                <!-- Carousel Navigation Controls -->
+                <div class="flex items-center gap-3">
+                    <button onclick="prevAboutSlide()" class="w-11 h-11 rounded-full glass-panel border border-white/15 hover:border-cyber-rosegold text-white hover:text-cyber-rosegold flex items-center justify-center transition-all" aria-label="Carte précédente">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="flex items-center gap-2 px-3" id="aboutDots">
+                        <button onclick="goToAboutSlide(0)" class="about-dot w-8 h-2.5 rounded-full bg-cyber-rosegold transition-all" aria-label="Carte 1"></button>
+                        <button onclick="goToAboutSlide(1)" class="about-dot w-2.5 h-2.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all" aria-label="Carte 2"></button>
+                        <button onclick="goToAboutSlide(2)" class="about-dot w-2.5 h-2.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all" aria-label="Carte 3"></button>
+                    </div>
+                    <button onclick="nextAboutSlide()" class="w-11 h-11 rounded-full glass-panel border border-white/15 hover:border-cyber-accent text-white hover:text-cyber-accent flex items-center justify-center transition-all" aria-label="Carte suivante">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Carousel Viewport -->
+            <div class="relative overflow-hidden rounded-3xl" id="aboutCarouselContainer">
+                <div id="aboutCarouselTrack" class="carousel-track flex w-full">
+                    
+                    <!-- CARTE 1 : MON PARCOURS & MA FORMATION -->
+                    <div class="w-full shrink-0 px-1">
+                        <div class="glass-panel rounded-3xl p-8 sm:p-10 border-l-4 border-l-cyber-rosegold grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-8 space-y-4">
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-rosegold/15 text-cyber-rosegold font-mono text-xs">
+                                    <span>01 / 03</span> • <span>CURSUS & SOCLE SCIENTIFIQUE</span>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Mon Parcours & Ma Formation</h3>
+                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                    Actuellement en <strong>2ème année de BUT Réseaux & Télécommunications (parcours Cybersécurité)</strong>, j'ai construit mon raisonnement logique dès le lycée avec un <strong>Baccalauréat Général</strong> spécialités <strong>Mathématiques</strong> et <strong>Physique-Chimie</strong>, complété par l'option <strong>Mathématiques Expertes</strong>.
+                                </p>
+                                <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                                    Ma première année de BUT m'a permis d'acquérir une maîtrise transversale des infrastructures réseau, des systèmes Linux, de la programmation (C, Python, Web) et des télécommunications, constituant aujourd'hui le tremplin idéal vers ma spécialisation en cybersécurité.
+                                </p>
+                            </div>
+                            <div class="lg:col-span-4 space-y-3">
+                                <div class="p-4 rounded-2xl bg-cyber-dark/70 border border-white/10 space-y-1">
+                                    <span class="text-[11px] font-mono text-cyber-rosegold">ACTUELLEMENT</span>
+                                    <h4 class="font-bold text-white text-sm">BUT 2 R&T — Spécialité Cyber</h4>
+                                    <p class="text-xs text-slate-400">Sécurité des réseaux, hardening, audit & supervision</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-cyber-dark/70 border border-white/10 space-y-1">
+                                    <span class="text-[11px] font-mono text-cyber-accent">SOCLE LYCÉE</span>
+                                    <h4 class="font-bold text-white text-sm">Bac Général Scientifique</h4>
+                                    <p class="text-xs text-slate-400">Spé Maths, Physique-Chimie & Option Maths Expertes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARTE 2 : RECHERCHE DE STAGE -->
+                    <div class="w-full shrink-0 px-1">
+                        <div class="glass-panel rounded-3xl p-8 sm:p-10 border-l-4 border-l-cyber-accent grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-8 space-y-4">
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-accent/15 text-cyber-accent font-mono text-xs">
+                                    <span>02 / 03</span> • <span>OPPORTUNITÉ PROFESSIONNELLE</span>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Recherche de Stage en Cybersécurité & Réseaux</h3>
+                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                    Dans le cadre de la validation de ma deuxième année de BUT R&T, je suis activement à la recherche d'un <strong>stage technique immersif</strong> au sein d'une équipe Sécurité (SOC, Pentest, Gouvernance technique) ou Administration Infrastructures Sécurisées.
+                                </p>
+                                <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                                    Dotée d'une grande rigueur analytique, d'une forte capacité d'adaptation et d'un goût prononcé pour l'investigation technique, je souhaite contribuer concrètement à la sécurisation de vos environnements tout en montant en compétence aux côtés d'experts.
+                                </p>
+                            </div>
+                            <div class="lg:col-span-4 space-y-3">
+                                <div class="p-4 rounded-2xl bg-cyber-dark/70 border border-cyber-accent/30 space-y-2">
+                                    <span class="text-[11px] font-mono text-cyber-accent">DOMAINES CIBLÉS</span>
+                                    <ul class="text-xs text-slate-300 space-y-1.5">
+                                        <li><i class="fa-solid fa-check text-cyber-neon mr-2"></i>Analyste SOC / Supervision</li>
+                                        <li><i class="fa-solid fa-check text-cyber-neon mr-2"></i>Administration Réseau & Pare-feu</li>
+                                        <li><i class="fa-solid fa-check text-cyber-neon mr-2"></i>Audit de vulnérabilités & Hardening</li>
+                                    </ul>
+                                </div>
+                                <a href="#contact" class="w-full py-3 rounded-xl bg-cyber-accent text-cyber-dark font-bold font-mono text-xs flex items-center justify-center gap-2 hover:bg-white transition-colors">
+                                    Me proposer un entretien <i class="fa-solid fa-paper-plane"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARTE 3 : VISION & SPÉCIALITÉ CYBER -->
+                    <div class="w-full shrink-0 px-1">
+                        <div class="glass-panel rounded-3xl p-8 sm:p-10 border-l-4 border-l-cyber-purple grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-8 space-y-4">
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-purple/15 text-cyber-purple font-mono text-xs">
+                                    <span>03 / 03</span> • <span>PHILOSOPHIE & DÉFENSE</span>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Ma Vision de la Cybersécurité</h3>
+                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                    Pour moi, la cybersécurité ne se résume pas à poser des barrières : c'est l'art de <strong>comprendre en profondeur le fonctionnement d'un système</strong> — de la couche physique jusqu'à l'application — pour anticiper ses failles et garantir sa résilience.
+                                </p>
+                                <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                                    Mon approche associe la précision de l'analyse bas niveau (inspection de paquets, segmentation, scripts d'audit) à une capacité de synthèse et de vulgarisation essentielle pour sensibiliser et accompagner les équipes métiers.
+                                </p>
+                            </div>
+                            <div class="lg:col-span-4 space-y-3">
+                                <div class="p-4 rounded-2xl bg-cyber-dark/70 border border-cyber-purple/30 space-y-2">
+                                    <span class="text-[11px] font-mono text-cyber-purple">PILIERS MÉTHODOLOGIQUES</span>
+                                    <div class="flex flex-wrap gap-2 pt-1">
+                                        <span class="px-2.5 py-1 rounded-lg bg-cyber-purple/15 text-cyber-purple text-[11px] font-mono">Defense in Depth</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-cyber-rosegold/15 text-cyber-rosegold text-[11px] font-mono">Zero Trust</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-cyber-accent/15 text-cyber-accent text-[11px] font-mono">Packet Inspection</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-cyber-neon/15 text-cyber-neon text-[11px] font-mono">Automation</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 3. SECTION COMPÉTENCES TECHNIQUES — FILTRE PAR MATIÈRE + LOGOS DES LOGICIELS -->
+        <section id="skills" class="space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div class="space-y-1.5">
+                    <span class="text-cyber-accent font-mono text-xs uppercase tracking-widest">// Stack Technique & Outils Maîtrisés</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Compétences & Environnements</h2>
+                </div>
+
+                <!-- Compact & Discrete Subject Filter Bar -->
+                <div class="flex flex-wrap items-center gap-1.5" id="skillFilters">
+                    <button onclick="filterSkills('all', this)" class="filter-btn active px-2.5 py-1 rounded-full text-[11px] font-mono border border-white/15 bg-cyber-card text-slate-200 transition-all">
+                        Tout
+                    </button>
+                    <button onclick="filterSkills('reseaux', this)" class="filter-btn px-2.5 py-1 rounded-full text-[11px] font-mono border border-white/15 bg-cyber-card text-slate-300 hover:border-cyber-rosegold transition-all">
+                        Réseaux & Infra
+                    </button>
+                    <button onclick="filterSkills('dev', this)" class="filter-btn px-2.5 py-1 rounded-full text-[11px] font-mono border border-white/15 bg-cyber-card text-slate-300 hover:border-cyber-accent transition-all">
+                        Info & Dev
+                    </button>
+                    <button onclick="filterSkills('telecom', this)" class="filter-btn px-2.5 py-1 rounded-full text-[11px] font-mono border border-white/15 bg-cyber-card text-slate-300 hover:border-cyber-purple transition-all">
+                        Télécoms & Élec
+                    </button>
+                    <button onclick="filterSkills('soft', this)" class="filter-btn px-2.5 py-1 rounded-full text-[11px] font-mono border border-white/15 bg-cyber-card text-slate-300 hover:border-cyber-neon transition-all">
+                        Soft Skills
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Clickable Software & Competency Icons Grid (High-Definition Custom Inline SVGs) -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-7 border border-white/10 space-y-4">
+                <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                    <span class="text-[10px] font-mono text-slate-400/80 tracking-wide"><i class="fa-solid fa-arrow-pointer mr-1.5 text-cyber-rosegold/80"></i>Cliquez sur une icône pour voir le détail</span>
+                    <span class="text-[10px] font-mono text-slate-500" id="toolCountLabel">14 affichées</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4" id="softwareLogosGrid">
+                    
+                    <!-- 1. Wireshark (Blue Shark Fin Wave SVG) -->
+                    <button onclick="openToolModal('wireshark')" data-cat="reseaux" class="software-item glass-panel-hover p-4 rounded-2xl bg-cyber-dark/85 border border-white/10 hover:border-sky-400/60 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500/20 to-blue-600/10 border border-sky-400/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <svg class="w-12 h-12 drop-shadow-[0_0_8px_rgba(56,189,248,0.5)]" viewBox="0 0 64 64" fill="none">
+                                <rect x="6" y="6" width="52" height="52" rx="14" fill="#0EA5E9" fill-opacity="0.18"/>
+                                <path d="M12 44H22C23.5 31 30 21 41 16C38.5 24 39.5 34 44.5 44H52" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10 50H54" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round" stroke-opacity="0.6"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-white group-hover:text-sky-300">Wireshark</span>
+                        <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-cyber-rosegold/15 text-cyber-rosegold">Réseaux</span>
+                    </button>
+
+                    <!-- 2. VirtualBox (3D Isometric Blue Cube SVG) -->
+                    <button onclick="openToolModal('virtualbox')" data-cat="reseaux" class="software-item glass-panel-hover p-4 rounded-2xl bg-cyber-dark/85 border border-white/10 hover:border-blue-400/60 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/20 to-indigo-600/10 border border-blue-400/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <svg class="w-12 h-12 drop-shadow-[0_0_8px_rgba(96,165,250,0.5)]" viewBox="0 0 64 64" fill="none">
+                                <polygon points="32,8 54,20 32,32 10,20" fill="#60A5FA"/>
+                                <polygon points="10,20 32,32 32,56 10,44" fill="#2563EB"/>
+                                <polygon points="54,20 32,32 32,56 54,44" fill="#1D4ED8"/>
+                                <polyline points="15,31 20,31 23,24 27,40 31,28 34,34 39,34" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-white group-hover:text-blue-300">VirtualBox</span>
+                        <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-cyber-rosegold/15 text-cyber-rosegold">Réseaux</span>
+                    </button>
+
+                    <!-- 3. Cisco Packet Tracer (Cisco Bridge Signal Bars SVG) -->
+                    <button onclick="openToolModal('cisco')" data-cat="reseaux" class="software-item glass-panel-hover p-4 rounded-2xl bg-cyber-dark/85 border border-white/10 hover:border-cyan-400/60 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-teal-600/10 border border-cyan-400/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <svg class="w-12 h-12 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]" viewBox="0 0 64 64" fill="none">
+                                <line x1="10" y1="36" x2="10" y2="28" stroke="#22D3EE" stroke-width="3.8" stroke-linecap="round"/>
+                                <line x1="17" y1="36" x2="17" y2="22" stroke="#22D3EE" stroke-width="3.8" stroke-linecap="round"/>
+                                <line x1="24" y1="36" x2="24" y2="14" stroke="#38BDF8" stroke-width="3.8" stroke-linecap="round"/>
+                                <line x1="32" y1="36" x2="32" y2="24" stroke="#22D3EE" stroke-width="3.8" stroke-linecap="round"/>
+                                <line x1="40" y1="36" x2="40" y2="14" stroke="#38BDF8" stroke-width="3.8" stroke-linecap="round"/>
+                                <line x1="47" y1="36" x2="47" y2="22" stroke="#22D3EE" stroke-width="3.8" stroke-linecap="round"/>
+                                <line x1="54" y1="36" x2="54" y2="28" stroke="#22D3EE" stroke-width="3.8" stroke-linecap="round"/>
+                                <path d="M12 45C20 40 44 40 52 45" stroke="#67E8F9" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="32" cy="49" r="3" fill="#22D3EE"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-white group-hover:text-cyan-300">Cisco IOS</span>
+                        <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-cyber-rosegold/15 text-cyber-rosegold">Réseaux</span>
+                    </button>
+
+                    <!-- 4. Linux Debian (Red Swirl Spiral SVG) -->
+                    <button onclick="openToolModal('debian')" data-cat="dev" class="software-item glass-panel-hover p-4 rounded-2xl bg-cyber-dark/85 border border-white/10 hover:border-rose-400/60 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-500/20 to-red-600/10 border border-rose-400/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <svg class="w-12 h-12 drop-shadow-[0_0_8px_rgba(244,63,94,0.5)]" viewBox="0 0 64 64" fill="none">
+                                <path d="M34 54C20 52 12 41 13 28C14 16 24 9 36 10C46 11 53 19 52 29C51 37 44 42 36 41C30 40 26 35 27 29C28 24 32 21 37 22C40 23 42 26 41 29C40 31 38 32 36 32" stroke="#FB7185" stroke-width="4.2" stroke-linecap="round"/>
+                                <circle cx="35" cy="31" r="2.2" fill="#FDA4AF"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-white group-hover:text-rose-300">Linux Debian</span>
+                        <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-cyber-accent/15 text-cyber-accent">Info & Dev</span>
+                    </button>
+
+                    <!-- 5. Python (Intertwined Blue & Yellow Snakes SVG) -->
+                    <button onclick="openToolModal('python')" data-cat="dev" class="software-item glass-panel-hover p-4 rounded-2xl bg-cyber-dark/85 border border-white/10 hover:border-yellow-400/60 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/20 via-amber-400/15 to-yellow-500/10 border border-yellow-400/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <svg class="w-12 h-12 drop-shadow-[0_0_8px_rgba(250,204,21,0.45)]" viewBox="0 0 64 64" fill="none">
+                                <path d="M31.5 10C22 10 22.5 14 22.5 14V19H32V21H18.5C18.5 21 12 20.3 12 30.5C12 40.7 17.7 40.3 17.7 40.3H21V35.5C21 35.5 20.8 30 26.5 30H35.5C35.5 30 40.5 30.1 40.5 25V15.5C40.5 15.5 41.3 10 31.5 10Z" fill="#3B82F6"/>
+                                <circle cx="26.5" cy="14.5" r="1.8" fill="#FFFFFF"/>
+                                <path d="M32.5 54C42 54 41.5 50 41.5 50V45H32V43H45.5C45.5 43 52 43.7 52 33.5C52 23.3 46.3 23.7 46.3 23.7H43V28.5C43 28.5 43.2 34 37.5 34H28.5C28.5 34 23.5 33.9 23.5 39V48.5C23.5 48.5 22.7 54 32.5 54Z" fill="#FACC15"/>
+                                <circle cx="37.5" cy="49.5" r="1.8" fill="#1E293B"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-white group-hover:text-yellow-300">Python</span>
+                        <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-cyber-accent/15 text-cyber-accent">Info & Dev</span>
+                    </button>
+
+                    <!-- 6. Langage C (Blue Hexagon with White C SVG) -->
+                    <button onclick="openToolModal('langagec')" data-cat="dev" class="software-item glass-panel-hover p-4 rounded-2xl bg-cyber-dark/85 border border-white/10 hover:border-blue-400/60 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600/20 to-indigo-700/10 border border-blue-400/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <svg class="w-12 h-12 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]" viewBox="0 0 64 64" fill="none">
+                                <polygon points="32,7 53,19.5 53,44.5 32,57 11,44.5 11,19.5" fill="#2563EB"/>
+                                <polygon points="32,32 53,19.5 53,44.5 32,57" fill="#1D4ED8"/>
+                                <path d="M39 24.5C37.2 22.3 34.6 21 31.5 21C25.7 21 21 25.9 21 32C21 38.1 25.7 43 31.5 43C34.6 43 37.2 41.7 39 39.5" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-white group-hover:text-blue-300">Langage C</span>
+                        <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-cyber-accent/15 text-cyber-accent">Info & Dev</span>
+                    </button>
+
+                    <!-- 7. VS Code (Blue Folded Ribbon SVG) -->
+                    <button onclick="openToolModal('vscode')" data-cat="dev" class="software-item glass-panel-hover p-4 rounded-2xl bg-cyber-dark/85 border border-white/10 hover:border-sky-400/60 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500/20 to-blue-600/10 border border-sky-400/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <svg class="w-12 h-12 drop-shadow-[0_0_8px_rgba(56,189,248,0.5)]" viewBox="0 0 64 64" fill="none">
+                                <path d="M44 10L53 14.5V49.5L44 54L19 32L44 10Z" fill="#0284C7"/>
+                                <path d="M44 10L19 32L11 25L15 21L24 28L44 10Z" fill="#38BDF8"/>
+                                <path d="M44 54L19 32L11 39L15 43L24 36L44 54Z" fill="#0EA5E9"/>
+                                <rect x="43" y="10" width="10" height="44" rx="2" fill="#38BDF8"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-white group-hover:text-sky-300">VS Code</span>
+                        <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-cyber-accent/15 text-cyber-accent">Info & Dev</span>
+                    </button>
+
+                    <!-- 8. Bash / Terminal (Dark Terminal Window with >_ Prompt SVG) -->
+                    <button onclick="openToolModal('bash')" data-cat="dev" class="software-item glass-panel-hover p-4 rounded-2xl bg-cyber-dark/85 border border-white/10 hover:border-emerald-400/60 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-700/10 border border-emerald-400/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <svg class="w-12 h-12 drop-shadow-[0_0_8px_rgba(52,211,153,0.45)]" viewBox="0 0 64 64" fill="none">
+                                <rect x="8" y="12" width="48" height="40" rx="8" fill="#0F172A" stroke="#34D399" stroke-width="2.5"/>
+                                <line x1="8" y1="22" x2="56" y2="22" stroke="#34D399" stroke-opacity="0.4" stroke-width="2"/>
+                                <circle cx="14" cy="17" r="1.8" fill="#FB7185"/>
+                                <circle cx="20" cy="17" r="1.8" fill="#FACC15"/>
+                                <circle cx="26" cy="17" r="1.8" fill="#4ADE80"/>
+                                <polyline points="17,31 25,36 17,41" stroke="#4ADE80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="29" y1="41" x2="41" y2="41" stroke="#A7F3D0" stroke-width="3.2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-white group-hover:text-emerald-300">Bash / Linux</span>
+                        <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-cyber-accent/15 text-cyber-accent">Info & Dev</span>
+                    </button>
+
+                    <!-- 9. HTML5 / CSS3 / JS (Modern Web Triad Badge SVG) -->
+                    <button onclick="openToolModal('web')" data-cat="dev" class="software-item glass-panel-hover p-4 rounded-2xl bg-cyber-dark/85 border border-white/10 hover:border-orange-400/60 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500/20 via-blue-500/15 to-yellow-400/15 border border-orange-400/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <svg class="w-12 h-12 drop-shadow-[0_0_8px_rgba(251,146,60,0.45)]" viewBox="0 0 64 64" fill="none">
+                                <polygon points="14,10 50,10 46.5,48 32,53 17.5,48" fill="#F97316"/>
+                                <polygon points="32,14 46,14 43.2,45 32,49" fill="#FB923C"/>
+                                <polyline points="25,25 19,31 25,37" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <polyline points="39,25 45,31 39,37" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="34" y1="22" x2="30" y2="40" stroke="#FEF08A" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-white group-hover:text-orange-300">HTML/CSS/JS</span>
+                        <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-cyber-accent/15 text-cyber-accent">Info & Dev</span>
+                    </button>
+
+                    <!-- 10. Draw.io / Diagrams (Orange Flowchart Nodes SVG) -->
+                    <button onclick="openToolModal('drawio')" data-cat="dev" class="software-item glass-panel-hover p-4 rounded-2xl bg-cyber-dark/85 border border-white/10 hover:border-amber-400/60 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-600/10 border border-amber-400/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <svg class="w-12 h-12 drop-shadow-[0_0_8px_rgba(251,191,36,0.45)]" viewBox="0 0 64 64" fill="none">
+                                <path d="M32 23V32M32 32H18V39M32 32H46V39" stroke="#FCD34D" stroke-width="3" stroke-linecap="round"/>
+                                <rect x="23" y="11" width="18" height="12" rx="3" fill="#F59E0B"/>
+                                <rect x="10" y="39" width="16" height="12" rx="3" fill="#FB923C"/>
+                                <rect x="38" y="39" width="16" height="12" rx="3" fill="#FB923C"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-white group-hover:text-amber-300">Draw.io</span>
+                        <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-cyber-accent/15 text-cyber-accent">Info & Dev</span>
+                    </button>
+
+                    <!-- 11. Maple / Math & Signal (Maple Leaf & Sine Wave SVG) -->
+                    <button onclick="openToolModal('maple')" data-cat="telecom" class="software-item glass-panel-hover p-4 rounded-2xl bg-cyber-dark/85 border border-white/10 hover:border-purple-400/60 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500/20 to-rose-600/10 border border-purple-400/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <svg class="w-12 h-12 drop-shadow-[0_0_8px_rgba(192,132,252,0.5)]" viewBox="0 0 64 64" fill="none">
+                                <path d="M32 9L36 19L45 16L42 26L52 29L43 36L45 43H34V54H30V43H19L21 36L12 29L22 26L19 16L28 19L32 9Z" fill="#F43F5E" fill-opacity="0.85"/>
+                                <path d="M10 49C16 41 22 57 32 49C42 41 48 57 54 49" stroke="#C084FC" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-white group-hover:text-purple-300">Maple</span>
+                        <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-cyber-purple/15 text-cyber-purple">Télécoms</span>
+                    </button>
+
+                    <!-- 12. Câblage & Électronique RF (Coaxial / Circuit Board Trace SVG) -->
+                    <button onclick="openToolModal('telecom_lab')" data-cat="telecom" class="software-item glass-panel-hover p-4 rounded-2xl bg-cyber-dark/85 border border-white/10 hover:border-pink-400/60 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500/20 to-purple-600/10 border border-pink-400/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <svg class="w-12 h-12 drop-shadow-[0_0_8px_rgba(244,114,182,0.5)]" viewBox="0 0 64 64" fill="none">
+                                <circle cx="32" cy="32" r="20" stroke="#F472B6" stroke-width="3.5" fill="#F472B6" fill-opacity="0.1"/>
+                                <circle cx="32" cy="32" r="12" stroke="#E879F9" stroke-width="2.5" stroke-dasharray="4 3"/>
+                                <circle cx="32" cy="32" r="5" fill="#F4A2B8"/>
+                                <path d="M32 6V12M32 52V58M6 32H12M52 32H58" stroke="#F472B6" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-white group-hover:text-pink-300">Câblage & RF</span>
+                        <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-cyber-purple/15 text-cyber-purple">Télécoms</span>
+                    </button>
+
+                    <!-- 13. Audit & CPUstress (Oscilloscope / CPU Telemetry Gauge SVG) -->
+                    <button onclick="openToolModal('audit')" data-cat="reseaux" class="software-item glass-panel-hover p-4 rounded-2xl bg-cyber-dark/85 border border-white/10 hover:border-amber-400/60 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-rose-500/10 border border-amber-400/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <svg class="w-12 h-12 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]" viewBox="0 0 64 64" fill="none">
+                                <rect x="16" y="16" width="32" height="32" rx="6" fill="#F59E0B" fill-opacity="0.2" stroke="#FBBF24" stroke-width="3"/>
+                                <path d="M23 10V16M32 10V16M41 10V16M23 48V54M32 48V54M41 48V54M10 23H16M10 32H16M10 41H16M48 23H54M48 32H54M48 41H54" stroke="#FCD34D" stroke-width="2.5" stroke-linecap="round"/>
+                                <polyline points="20,33 26,33 29,24 34,40 38,29 44,29" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-white group-hover:text-amber-300">CPUstress</span>
+                        <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-cyber-rosegold/15 text-cyber-rosegold">Réseaux</span>
+                    </button>
+
+                    <!-- 14. Soft Skills (Interconnected Neural / Starburst SVG) -->
+                    <button onclick="openToolModal('softskills')" data-cat="soft" class="software-item glass-panel-hover p-4 rounded-2xl bg-cyber-dark/85 border border-white/10 hover:border-cyber-neon/60 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400/20 to-cyan-500/10 border border-cyber-neon/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <svg class="w-12 h-12 drop-shadow-[0_0_8px_rgba(57,255,20,0.45)]" viewBox="0 0 64 64" fill="none">
+                                <line x1="32" y1="32" x2="16" y2="16" stroke="#39FF14" stroke-width="2.2" stroke-opacity="0.7"/>
+                                <line x1="32" y1="32" x2="48" y2="16" stroke="#38BDF8" stroke-width="2.2" stroke-opacity="0.7"/>
+                                <line x1="32" y1="32" x2="16" y2="48" stroke="#F4A2B8" stroke-width="2.2" stroke-opacity="0.7"/>
+                                <line x1="32" y1="32" x2="48" y2="48" stroke="#39FF14" stroke-width="2.2" stroke-opacity="0.7"/>
+                                <circle cx="32" cy="32" r="7" fill="#39FF14"/>
+                                <circle cx="16" cy="16" r="4.5" fill="#38BDF8"/>
+                                <circle cx="48" cy="16" r="4.5" fill="#F4A2B8"/>
+                                <circle cx="16" cy="48" r="4.5" fill="#E5B299"/>
+                                <circle cx="48" cy="48" r="4.5" fill="#38BDF8"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-white group-hover:text-cyber-neon">Soft Skills</span>
+                        <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-cyber-neon/15 text-cyber-neon">Savoir-être</span>
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- MODALE DÉTAILLÉE AU CLIC SUR UN LOGO / COMPÉTENCE -->
+        <div id="skillsModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+            <div class="glass-panel rounded-3xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 border border-cyber-rosegold/30 relative space-y-5 shadow-2xl">
+                <button onclick="closeSkillModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl" aria-label="Fermer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="flex items-center gap-4 border-b border-white/10 pb-4">
+                    <div id="modalToolIcon" class="w-14 h-14 rounded-2xl bg-cyber-rosegold/15 border border-cyber-rosegold/30 flex items-center justify-center text-cyber-rosegold text-2xl shrink-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="inline-block px-3 py-0.5 rounded-full text-[10px] font-mono bg-cyber-accent/20 text-cyber-accent" id="modalCategoryBadge">
+                            MATIÈRE
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white" id="modalTitle">Nom de l'outil</h3>
+                    </div>
+                </div>
+                <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed" id="modalBody"></div>
+                <div class="p-4 rounded-2xl bg-cyber-dark/80 border border-cyber-rosegold/20 text-xs text-slate-300 space-y-1">
+                    <span class="font-mono text-[10px] text-cyber-rosegold uppercase tracking-wider block">
+                        <i class="fa-solid fa-arrow-trend-up mr-1"></i> Évolution en BUT 2 Cybersécurité :
+                    </span>
+                    <p id="modalCyberEvolution" class="text-slate-300"></p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 4. SECTION PROJETS & INFRASTRUCTURES — GRILLE COMPACTE POUR 12 PROJETS -->
+        <section id="projects" class="space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="space-y-1">
+                    <span class="text-cyber-rosegold font-mono text-xs uppercase tracking-widest">// Portfolio Technique (12 Réalisations)</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Projets & Infrastructures</h2>
+                </div>
+                <p class="text-slate-400 text-xs max-w-md">
+                    Cliquez sur n'importe quelle carte projet pour ouvrir sa galerie de visuels et sa fiche technique complète.
+                </p>
+            </div>
+
+            <!-- Compact 4-Column Responsive Grid for 12 Projects -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="projectsGrid">
+                <!-- Projects dynamically injected via JS for clean scalability and modal binding -->
+            </div>
+        </section>
+
+
+        <!-- MODALE / LIGHTBOX GALERIE PHOTO POUR LES 12 PROJETS -->
+        <div id="projectModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+            <div class="glass-panel rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-white/20 relative space-y-5">
+                <button onclick="closeProjectModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl z-20" aria-label="Fermer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <div class="space-y-1 pr-8">
+                    <span class="text-xs font-mono text-cyber-rosegold uppercase tracking-widest" id="projModalTag">PROJET</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-white" id="projModalTitle">Titre du Projet</h3>
+                </div>
+
+                <!-- Photo Carousel Display ("Photos en guillemets" / Cadre Galerie) -->
+                <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black h-60 sm:h-72 flex items-center justify-center group">
+                    <img id="projModalImg" src="" alt="Aperçu du projet" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
+                    
+                    <button onclick="prevProjectImage()" class="absolute left-3 p-2.5 rounded-full bg-black/70 text-white hover:bg-cyber-accent hover:text-black transition-colors" aria-label="Photo précédente">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="nextProjectImage()" class="absolute right-3 p-2.5 rounded-full bg-black/70 text-white hover:bg-cyber-accent hover:text-black transition-colors" aria-label="Photo suivante">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                    <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] font-mono">
+                        <span class="text-cyber-rosegold bg-black/75 px-3 py-1 rounded-full border border-white/10" id="projModalCaption">Aperçu technique</span>
+                        <span class="text-slate-200 bg-black/75 px-3 py-1 rounded-full border border-white/10" id="projModalImgIndex">1 / 2</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed" id="projModalDesc"></div>
+
+                <!-- BLOC MON RESSENTI & RETOUR D'EXPÉRIENCE -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-cyber-rosegold/10 via-cyber-rose/5 to-transparent border border-cyber-rosegold/30 space-y-2">
+                    <div class="flex items-center gap-2 text-cyber-rosegold font-mono text-xs uppercase tracking-wider font-bold">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Mon Ressenti & Retour d'Expérience</span>
+                    </div>
+                    <p id="projModalFeeling" class="text-xs sm:text-sm text-slate-200 italic leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10" id="projModalTechs"></div>
+            </div>
+        </div>
+
+
+        <!-- 5. NOUVELLE SECTION : UNIVERS & PASSIONS (REMPLACE L'ARBRE DES DIPLÔMES) -->
+        <section id="passions" class="space-y-10 relative">
+            <!-- Soft Ambient Glows -->
+            <div class="absolute -left-20 top-10 w-72 h-72 bg-cyber-rosegold/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -right-20 bottom-10 w-72 h-72 bg-cyber-purple/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <span class="text-cyber-rosegold font-mono text-xs uppercase tracking-widest">// Au-delà du Terminal & des Réseaux</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Mon Univers & Mes Passions</h2>
+                <p class="text-xs sm:text-sm text-slate-400">
+                    Parce que l'équilibre personnel nourrit la créativité et la persévérance en cybersécurité. Cliquez sur une carte pour découvrir ce que chaque passion m'apporte au quotidien.
+                </p>
+            </div>
+
+            <!-- 4 Bespoke Organic Passion Cards (Sport, Lecture, Dessin, Voyage) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- PASSION 1 : SPORT -->
+                <div onclick="openPassionModal('sport')" class="passion-card-shape-1 glass-panel overflow-hidden cursor-pointer group border border-cyber-rosegold/25 hover:border-cyber-rosegold transition-all duration-500 hover:-translate-y-2 shadow-glass flex flex-col">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&q=80&w=700" alt="Sport & Dépassement" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0D14] via-[#0B0D14]/30 to-transparent"></div>
+                        <div class="absolute top-3 right-3 w-10 h-10 rounded-2xl bg-cyber-rosegold/20 backdrop-blur-md border border-cyber-rosegold/40 flex items-center justify-center text-cyber-rosegold">
+                            <i class="fa-solid fa-person-running"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-4">
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-cyber-rosegold">Énergie & Mental</span>
+                            <h3 class="font-serif text-2xl font-bold text-white">Sport</h3>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between bg-gradient-to-b from-transparent to-cyber-rosegold/5">
+                        <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed">
+                            Discipline, endurance et gestion du stress pour garder un esprit clair face aux défis techniques.
+                        </p>
+                        <div class="pt-4 flex items-center justify-between text-[11px] font-mono text-cyber-rosegold">
+                            <span>Découvrir l'histoire</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PASSION 2 : LECTURE -->
+                <div onclick="openPassionModal('lecture')" class="passion-card-shape-2 glass-panel overflow-hidden cursor-pointer group border border-cyber-accent/25 hover:border-cyber-accent transition-all duration-500 hover:-translate-y-2 shadow-glass flex flex-col">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=700" alt="Lecture & Imagination" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0D14] via-[#0B0D14]/30 to-transparent"></div>
+                        <div class="absolute top-3 right-3 w-10 h-10 rounded-2xl bg-cyber-accent/20 backdrop-blur-md border border-cyber-accent/40 flex items-center justify-center text-cyber-accent">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-4">
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-cyber-accent">Curiosité & Évasion</span>
+                            <h3 class="font-serif text-2xl font-bold text-white">Lecture</h3>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between bg-gradient-to-b from-transparent to-cyber-accent/5">
+                        <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed">
+                            Romans, thrillers technologiques et récits d'anticipation qui stimulent l'imagination et l'analyse.
+                        </p>
+                        <div class="pt-4 flex items-center justify-between text-[11px] font-mono text-cyber-accent">
+                            <span>Découvrir l'histoire</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PASSION 3 : DESSIN -->
+                <div onclick="openPassionModal('dessin')" class="passion-card-shape-3 glass-panel overflow-hidden cursor-pointer group border border-cyber-rose/25 hover:border-cyber-rose transition-all duration-500 hover:-translate-y-2 shadow-glass flex flex-col">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&q=80&w=700" alt="Dessin & Création" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0D14] via-[#0B0D14]/30 to-transparent"></div>
+                        <div class="absolute top-3 right-3 w-10 h-10 rounded-2xl bg-cyber-rose/20 backdrop-blur-md border border-cyber-rose/40 flex items-center justify-center text-cyber-rose">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-4">
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-cyber-rose">Précision & Esthétique</span>
+                            <h3 class="font-serif text-2xl font-bold text-white">Dessin</h3>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between bg-gradient-to-b from-transparent to-cyber-rose/5">
+                        <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed">
+                            Sens du détail, harmonie des formes et créativité visuelle que je transpose dans mes architectures.
+                        </p>
+                        <div class="pt-4 flex items-center justify-between text-[11px] font-mono text-cyber-rose">
+                            <span>Découvrir l'histoire</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PASSION 4 : VOYAGE -->
+                <div onclick="openPassionModal('voyage')" class="passion-card-shape-4 glass-panel overflow-hidden cursor-pointer group border border-cyber-purple/25 hover:border-cyber-purple transition-all duration-500 hover:-translate-y-2 shadow-glass flex flex-col">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&q=80&w=700" alt="Voyage & Découverte" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0D14] via-[#0B0D14]/30 to-transparent"></div>
+                        <div class="absolute top-3 right-3 w-10 h-10 rounded-2xl bg-cyber-purple/20 backdrop-blur-md border border-cyber-purple/40 flex items-center justify-center text-cyber-purple">
+                            <i class="fa-solid fa-earth-europe"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-4">
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-cyber-purple">Ouverture & Exploration</span>
+                            <h3 class="font-serif text-2xl font-bold text-white">Voyage</h3>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between bg-gradient-to-b from-transparent to-cyber-purple/5">
+                        <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed">
+                            Découvrir de nouvelles cultures, sortir de sa zone de confort et s'adapter à chaque environnement.
+                        </p>
+                        <div class="pt-4 flex items-center justify-between text-[11px] font-mono text-cyber-purple">
+                            <span>Découvrir l'histoire</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- MODALE INTERACTIVE POUR LES PASSIONS -->
+        <div id="passionModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+            <div class="glass-panel rounded-3xl max-w-xl w-full overflow-hidden border border-cyber-rosegold/30 relative shadow-2xl">
+                <button onclick="closePassionModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 text-white hover:bg-cyber-rosegold hover:text-black flex items-center justify-center z-20 transition-colors" aria-label="Fermer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="relative h-56">
+                    <img id="passionModalImg" src="" alt="Illustration Passion" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#131722] via-[#131722]/40 to-transparent"></div>
+                    <div class="absolute bottom-4 left-6">
+                        <span id="passionModalTag" class="text-xs font-mono uppercase tracking-widest text-cyber-rosegold">PASSION</span>
+                        <h3 id="passionModalTitle" class="font-serif text-3xl font-bold text-white">Titre</h3>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-8 space-y-4">
+                    <p id="passionModalDesc" class="text-sm text-slate-300 leading-relaxed"></p>
+                    <div class="p-4 rounded-2xl bg-cyber-dark/80 border border-white/10">
+                        <span class="text-[11px] font-mono text-cyber-accent block mb-1">CE QUE CELA M'APPORTE EN CYBERSÉCURITÉ :</span>
+                        <p id="passionModalLink" class="text-xs text-slate-300"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 6. SECTION TERMINAL CYBER SIMULATION (Sans ANSSI SecNumAcadémie) -->
+        <section id="terminal" class="space-y-6">
+            <div class="text-center max-w-xl mx-auto space-y-2">
+                <span class="text-cyber-neon font-mono text-xs uppercase tracking-widest">// LAB INTERACTIF</span>
+                <h2 class="font-serif text-3xl font-bold text-white">Console Cyber & Diagnostics</h2>
+                <p class="text-xs text-slate-400">Testez des commandes réseau et système directement dans ce terminal simulé.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto glass-panel rounded-2xl overflow-hidden border border-cyber-accent/30 shadow-neon-cyan">
+                <div class="bg-cyber-card px-4 py-3 border-b border-cyber-border flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                        <span class="text-xs font-mono text-slate-400 ml-2">manel@rt-cyber-lab:~#</span>
+                    </div>
+                    <div class="text-[10px] font-mono text-cyber-accent bg-cyber-accent/10 px-2.5 py-1 rounded-full">
+                        SESSION ACTIVE
+                    </div>
+                </div>
+
+                <div class="p-6 font-mono text-xs sm:text-sm bg-black/80 min-h-[230px] max-h-[300px] overflow-y-auto space-y-3 relative scanline" id="terminalOutput">
+                    <div class="text-slate-400">
+                        Bienvenue sur le terminal de démonstration de Manel AMRANI [BUT 2 R&T Cyber].<br>
+                        Saisissez <span class="text-cyber-accent font-bold">'help'</span> ou cliquez sur un raccourci ci-dessous.
+                    </div>
+                </div>
+
+                <div class="bg-cyber-card p-3 border-t border-cyber-border flex flex-wrap gap-2 items-center justify-between">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="runCommand('scan')" class="px-3 py-1.5 rounded bg-cyber-border/80 hover:bg-cyber-accent hover:text-black text-slate-200 text-xs font-mono transition-colors">
+                            <i class="fa-solid fa-radar mr-1"></i> scan
+                        </button>
+                        <button onclick="runCommand('ping')" class="px-3 py-1.5 rounded bg-cyber-border/80 hover:bg-cyber-rosegold hover:text-black text-slate-200 text-xs font-mono transition-colors">
+                            <i class="fa-solid fa-network-wired mr-1"></i> ping
+                        </button>
+                        <button onclick="runCommand('modules')" class="px-3 py-1.5 rounded bg-cyber-border/80 hover:bg-cyber-purple hover:text-white text-slate-200 text-xs font-mono transition-colors">
+                            <i class="fa-solid fa-graduation-cap mr-1"></i> modules
+                        </button>
+                        <button onclick="runCommand('clear')" class="px-3 py-1.5 rounded bg-red-500/20 text-red-400 hover:bg-red-500 hover:text-white text-xs font-mono transition-colors">
+                            clear
+                        </button>
+                    </div>
+
+                    <form id="terminalForm" onsubmit="handleCustomCommand(event)" class="flex-1 min-w-[200px] flex gap-2">
+                        <input type="text" id="terminalInput" placeholder="Commande (help, whoami, scan)..." class="w-full bg-cyber-dark/80 text-cyber-accent font-mono text-xs px-3 py-1.5 rounded border border-cyber-border focus:outline-none focus:border-cyber-accent">
+                        <button type="submit" class="px-4 py-1.5 bg-cyber-accent text-cyber-dark font-mono font-bold text-xs rounded hover:bg-white transition-colors">
+                            EXEC
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 7. SECTION CONTACT & TÉLÉCHARGEMENT CV -->
+        <section id="contact" class="space-y-8">
+            <div class="glass-panel p-8 sm:p-12 rounded-3xl relative overflow-hidden border border-cyber-rosegold/30 shadow-2xl">
+                <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-cyber-rosegold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-cyber-rosegold font-mono text-xs uppercase tracking-widest">// Me Contacter & Me Recruter</span>
+                        <h2 class="font-serif text-3xl font-bold text-white leading-tight">Échangeons autour d'un Stage en Cybersécurité</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Disponible pour vous présenter mes projets, mon parcours et ma motivation lors d'un entretien.
+                        </p>
+
+                        <!-- Download CV Card Box -->
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-cyber-card to-cyber-border border border-cyber-accent/40 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-cyber-accent/10 flex items-center justify-center text-cyber-accent">
+                                    <i class="fa-solid fa-file-pdf text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">Curriculum Vitae</h4>
+                                    <p class="text-[10px] text-slate-400 font-mono">Format PDF • Profil BUT 2 Cyber</p>
+                                </div>
+                            </div>
+                            <button onclick="downloadCV()" class="px-4 py-2 rounded-xl bg-cyber-accent text-cyber-dark font-mono font-bold text-xs hover:bg-white transition-colors">
+                                Télécharger
+                            </button>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-cyber-card border border-white/5">
+                                <div class="w-10 h-10 rounded-xl bg-cyber-rosegold/10 flex items-center justify-center text-cyber-rosegold">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="flex-1 overflow-hidden">
+                                    <p class="text-[10px] font-mono text-slate-400">EMAIL</p>
+                                    <p class="text-xs font-bold text-white truncate">manel.amrani@etu.unice.fr</p>
+                                </div>
+                                <button onclick="copyToClipboard('manel.amrani@etu.unice.fr', this)" class="px-3 py-1.5 rounded-lg bg-cyber-border hover:bg-cyber-rosegold hover:text-black text-xs font-mono transition-colors">
+                                    Copier
+                                </button>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <a href="https://www.linkedin.com/in/manel-amrani-414b023b7/" target="_blank" rel="noopener noreferrer" class="flex-1 p-3 rounded-2xl bg-cyber-card border border-white/5 hover:border-cyber-accent/50 flex items-center justify-center gap-2 text-slate-300 hover:text-cyber-accent text-xs font-mono transition-colors">
+                                    <i class="fa-brands fa-linkedin text-base"></i> LinkedIn
+                                </a>
+                                <a href="https://github.com/dashboard" target="_blank" rel="noopener noreferrer" class="flex-1 p-3 rounded-2xl bg-cyber-card border border-white/5 hover:border-cyber-rosegold/50 flex items-center justify-center gap-2 text-slate-300 hover:text-cyber-rosegold text-xs font-mono transition-colors">
+                                    <i class="fa-brands fa-github text-base"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-4 bg-cyber-dark/60 p-6 rounded-2xl border border-white/5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1">Votre Nom</label>
+                                    <input type="text" required placeholder="Nom Prénom" class="w-full bg-cyber-card text-slate-200 text-xs px-4 py-3 rounded-xl border border-cyber-border focus:outline-none focus:border-cyber-rosegold transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1">Votre Email</label>
+                                    <input type="email" required placeholder="nom@entreprise.com" class="w-full bg-cyber-card text-slate-200 text-xs px-4 py-3 rounded-xl border border-cyber-border focus:outline-none focus:border-cyber-rosegold transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1">Sujet</label>
+                                <input type="text" required placeholder="Proposition de stage, Échange..." class="w-full bg-cyber-card text-slate-200 text-xs px-4 py-3 rounded-xl border border-cyber-border focus:outline-none focus:border-cyber-rosegold transition-colors">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1">Message</label>
+                                <textarea rows="4" required placeholder="Votre message..." class="w-full bg-cyber-card text-slate-200 text-xs px-4 py-3 rounded-xl border border-cyber-border focus:outline-none focus:border-cyber-rosegold transition-colors resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyber-rosegold to-cyber-rose text-cyber-dark font-bold text-xs uppercase tracking-wider hover:shadow-neon-rose transition-all">
+                                Envoyer le Message <i class="fa-solid fa-paper-plane ml-2"></i>
+                            </button>
+                            <div id="formFeedback" class="hidden text-center text-xs font-mono text-cyber-neon pt-1"></div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-cyber-border/60 bg-cyber-dark/90 py-8 text-center text-xs text-slate-500 relative z-10 font-mono">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                © 2026 Manel AMRANI — Portfolio BUT 2 R&T Cybersécurité
+            </div>
+            <div class="flex gap-4">
+                <span>Réseaux & Télécommunications</span> • 
+                <span class="text-cyber-rosegold">Parcours Cybersécurité</span>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT LOGIC & MODALS -->
+    <script>
+        // 0. TELECHARGEMENT DU CV (Remplace 'CV_Prenom_Nom.pdf' par le nom exact de ton fichier PDF)
+        function downloadCV() {
+            const fileName = 'Amrani-Manel-CV.pdf';
+            const link = document.createElement('a');
+            link.href = fileName;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // 1. MOBILE MENU
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // 2. CANVAS NETWORK ANIMATION
+        const canvas = document.getElementById('networkCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const nodes = [];
+        const nodeCount = Math.min(Math.floor(window.innerWidth / 22), 45);
+
+        for (let i = 0; i < nodeCount; i++) {
+            nodes.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.45,
+                vy: (Math.random() - 0.5) * 0.45,
+                radius: Math.random() * 2 + 1
+            });
+        }
+
+        function drawNetwork() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x;
+                    const dy = nodes[i].y - nodes[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 140) {
+                        ctx.beginPath();
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.strokeStyle = `rgba(56, 189, 248, ${0.14 * (1 - dist / 140)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            nodes.forEach(node => {
+                node.x += node.vx;
+                node.y += node.vy;
+
+                if (node.x < 0 || node.x > canvas.width) node.vx *= -1;
+                if (node.y < 0 || node.y > canvas.height) node.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#E5B299';
+                ctx.fill();
+            });
+
+            requestAnimationFrame(drawNetwork);
+        }
+        drawNetwork();
+
+        // 3. CARROUSEL SECTION "A PROPOS"
+        let currentAboutSlide = 0;
+        const totalAboutSlides = 3;
+        const aboutTrack = document.getElementById('aboutCarouselTrack');
+        const aboutDots = document.querySelectorAll('.about-dot');
+
+        function updateAboutCarousel() {
+            aboutTrack.style.transform = `translateX(-${currentAboutSlide * 100}%)`;
+            aboutDots.forEach((dot, idx) => {
+                if (idx === currentAboutSlide) {
+                    dot.classList.remove('w-2.5', 'bg-slate-600');
+                    dot.classList.add('w-8', 'bg-cyber-rosegold');
+                } else {
+                    dot.classList.remove('w-8', 'bg-cyber-rosegold');
+                    dot.classList.add('w-2.5', 'bg-slate-600');
+                }
+            });
+        }
+
+        function nextAboutSlide() {
+            currentAboutSlide = (currentAboutSlide + 1) % totalAboutSlides;
+            updateAboutCarousel();
+        }
+
+        function prevAboutSlide() {
+            currentAboutSlide = (currentAboutSlide - 1 + totalAboutSlides) % totalAboutSlides;
+            updateAboutCarousel();
+        }
+
+        function goToAboutSlide(idx) {
+            currentAboutSlide = idx;
+            updateAboutCarousel();
+        }
+
+        // Touch swipe support for About Carousel
+        let touchStartX = 0;
+        const aboutContainer = document.getElementById('aboutCarouselContainer');
+        aboutContainer.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        aboutContainer.addEventListener('touchend', e => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) nextAboutSlide();
+            if (touchEndX - touchStartX > 50) prevAboutSlide();
+        }, { passive: true });
+
+        // 4. FILTRE DES COMPÉTENCES & LOGOS LOGICIELS PAR MATIÈRE
+        function filterSkills(category, btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+
+            const softwareItems = document.querySelectorAll('.software-item');
+            let visibleTools = 0;
+            softwareItems.forEach(item => {
+                if (category === 'all' || item.dataset.cat === category) {
+                    item.classList.remove('hidden');
+                    visibleTools++;
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+            document.getElementById('toolCountLabel').innerText = `${visibleTools} compétence(s) affichée(s)`;
+        }
+
+        // 5. MODALE COMPÉTENCES AU CLIC SUR CHAQUE LOGO / ILLUSTRATION
+        const toolsData = {
+            'wireshark': {
+                title: 'Wireshark — Analyse de Protocoles',
+                badge: 'RÉSEAUX & INFRASTRUCTURE',
+                iconHtml: '<svg class="w-9 h-9" viewBox="0 0 64 64" fill="none"><path d="M12 44H22C23.5 31 30 21 41 16C38.5 24 39.5 34 44.5 44H52" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 50H54" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round" stroke-opacity="0.6"/></svg>',
+                body: `<p><strong>Acquis BUT 1 :</strong> Maîtrise de l'analyse de trafic réseau avec Wireshark pour inspecter finement les couches du modèle TCP/IP (Ethernet, IP, TCP/UDP, DNS, HTTP) et comprendre le fonctionnement réel des communications réseau.</p>
+                       <p><strong>Diagnostic technique :</strong> Capacité à isoler les flux pertinents grâce aux filtres d'affichage et à diagnostiquer les anomalies de communication.</p>`,
+                cyber: "Utilisation avancée en BUT 2 pour la détection d'intrusions, l'analyse forensique de captures PCAP et l'identification de comportements malveillants sur le réseau."
+            },
+            'virtualbox': {
+                title: 'VirtualBox — Virtualisation & Isolation',
+                badge: 'RÉSEAUX & INFRASTRUCTURE',
+                iconHtml: '<svg class="w-9 h-9" viewBox="0 0 64 64" fill="none"><polygon points="32,8 54,20 32,32 10,20" fill="#60A5FA"/><polygon points="10,20 32,32 32,56 10,44" fill="#2563EB"/><polygon points="54,20 32,32 32,56 54,44" fill="#1D4ED8"/><polyline points="15,31 20,31 23,24 27,40 31,28 34,34 39,34" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                body: `<p><strong>Acquis BUT 1 :</strong> Conception, déploiement et test d'architectures réseau sécurisées et isolées grâce à VirtualBox (réseaux internes, NAT, ponts, gestion des snapshots).</p>`,
+                cyber: "Création de laboratoires virtuels cloisonnés en BUT 2 pour simuler des attaques réseau et tester le durcissement (hardening) de serveurs sans risque."
+            },
+            'cisco': {
+                title: 'Cisco IOS — Commutation & Routage',
+                badge: 'RÉSEAUX & INFRASTRUCTURE',
+                iconHtml: '<svg class="w-9 h-9" viewBox="0 0 64 64" fill="none"><line x1="10" y1="36" x2="10" y2="28" stroke="#22D3EE" stroke-width="3.8" stroke-linecap="round"/><line x1="17" y1="36" x2="17" y2="22" stroke="#22D3EE" stroke-width="3.8" stroke-linecap="round"/><line x1="24" y1="36" x2="24" y2="14" stroke="#38BDF8" stroke-width="3.8" stroke-linecap="round"/><line x1="32" y1="36" x2="32" y2="24" stroke="#22D3EE" stroke-width="3.8" stroke-linecap="round"/><line x1="40" y1="36" x2="40" y2="14" stroke="#38BDF8" stroke-width="3.8" stroke-linecap="round"/><line x1="47" y1="36" x2="47" y2="22" stroke="#22D3EE" stroke-width="3.8" stroke-linecap="round"/><line x1="54" y1="36" x2="54" y2="28" stroke="#22D3EE" stroke-width="3.8" stroke-linecap="round"/><path d="M12 45C20 40 44 40 52 45" stroke="#67E8F9" stroke-width="3" stroke-linecap="round"/></svg>',
+                body: `<p><strong>Acquis BUT 1 :</strong> Configuration de commutateurs et routeurs Cisco, mise en place de VLANs, routage inter-VLAN, routage statique et dynamique (OSPF) et segmentation réseau.</p>`,
+                cyber: "Sécurisation des équipements actifs en BUT 2 : listes de contrôle d'accès (ACLs), Port-Security, DHCP Snooping et cloisonnement des zones sensibles."
+            },
+            'audit': {
+                title: 'CPUstress & Audit d’Infrastructure',
+                badge: 'RÉSEAUX & INFRASTRUCTURE',
+                iconHtml: '<svg class="w-9 h-9" viewBox="0 0 64 64" fill="none"><rect x="16" y="16" width="32" height="32" rx="6" fill="#F59E0B" fill-opacity="0.2" stroke="#FBBF24" stroke-width="3"/><polyline points="20,33 26,33 29,24 34,40 38,29 44,29" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                body: `<p><strong>Acquis BUT 1 :</strong> Évaluation concrète de l'infrastructure domestique, incluant la mesure de l'impact énergétique et des ressources système via <strong>CPUstress</strong>.</p>
+                       <p><strong>Corrélation :</strong> Capacité à segmenter un réseau et corréler la charge matérielle avec l'activité réseau observée.</p>`,
+                cyber: "Application en BUT 2 aux audits de disponibilité, à la détection d'attaques par déni de service (DoS) et à la supervision de la résilience système."
+            },
+            'debian': {
+                title: 'Linux Debian — Administration Système',
+                badge: 'INFORMATIQUE & DÉVELOPPEMENT',
+                iconHtml: '<svg class="w-9 h-9" viewBox="0 0 64 64" fill="none"><path d="M34 54C20 52 12 41 13 28C14 16 24 9 36 10C46 11 53 19 52 29C51 37 44 42 36 41C30 40 26 35 27 29C28 24 32 21 37 22C40 23 42 26 41 29C40 31 38 32 36 32" stroke="#FB7185" stroke-width="4.2" stroke-linecap="round"/></svg>',
+                body: `<p><strong>Acquis BUT 1 :</strong> Gestion quotidienne d'environnements Linux (Debian) en ligne de commande : gestion des utilisateurs, permissions, paquets, services réseau et arborescence système.</p>`,
+                cyber: "Durcissement (hardening) de serveurs Debian en BUT 2 : sécurisation SSH, pare-feu iptables/nftables, gestion des journaux (logs) et contrôle d'intégrité."
+            },
+            'python': {
+                title: 'Python — Programmation & Scripting',
+                badge: 'INFORMATIQUE & DÉVELOPPEMENT',
+                iconHtml: '<svg class="w-9 h-9" viewBox="0 0 64 64" fill="none"><path d="M31.5 10C22 10 22.5 14 22.5 14V19H32V21H18.5C18.5 21 12 20.3 12 30.5C12 40.7 17.7 40.3 17.7 40.3H21V35.5C21 35.5 20.8 30 26.5 30H35.5C35.5 30 40.5 30.1 40.5 25V15.5C40.5 15.5 41.3 10 31.5 10Z" fill="#3B82F6"/><path d="M32.5 54C42 54 41.5 50 41.5 50V45H32V43H45.5C45.5 43 52 43.7 52 33.5C52 23.3 46.3 23.7 46.3 23.7H43V28.5C43 28.5 43.2 34 37.5 34H28.5C28.5 34 23.5 33.9 23.5 39V48.5C23.5 48.5 22.7 54 32.5 54Z" fill="#FACC15"/></svg>',
+                body: `<p><strong>Acquis BUT 1 :</strong> Développement d'applications et d'utilitaires en Python, manipulation de structures de données, traitement de fichiers et algorithmique appliquée aux réseaux.</p>`,
+                cyber: "Développement de scripts d'automatisation cyber en BUT 2 : analyse de logs, requêtes API de threat intelligence et tests de sécurité réseau."
+            },
+            'langagec': {
+                title: 'Langage C — Programmation Bas Niveau',
+                badge: 'INFORMATIQUE & DÉVELOPPEMENT',
+                iconHtml: '<svg class="w-9 h-9" viewBox="0 0 64 64" fill="none"><polygon points="32,7 53,19.5 53,44.5 32,57 11,44.5 11,19.5" fill="#2563EB"/><path d="M39 24.5C37.2 22.3 34.6 21 31.5 21C25.7 21 21 25.9 21 32C21 38.1 25.7 43 31.5 43C34.6 43 37.2 41.7 39 39.5" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/></svg>',
+                body: `<p><strong>Acquis BUT 1 :</strong> Développement d'applications en langage C avec gestion fine de la mémoire, des pointeurs et des entrées/sorties système.</p>`,
+                cyber: "Compréhension essentielle en BUT 2 pour appréhender les vulnérabilités logicielles bas niveau (dépassements de tampon / buffer overflows) et la sécurité mémoire."
+            },
+            'vscode': {
+                title: 'Visual Studio Code — Environnement de Dev',
+                badge: 'INFORMATIQUE & DÉVELOPPEMENT',
+                iconHtml: '<svg class="w-9 h-9" viewBox="0 0 64 64" fill="none"><path d="M44 10L53 14.5V49.5L44 54L19 32L44 10Z" fill="#0284C7"/><path d="M44 10L19 32L11 25L15 21L24 28L44 10Z" fill="#38BDF8"/><path d="M44 54L19 32L11 39L15 43L24 36L44 54Z" fill="#0EA5E9"/></svg>',
+                body: `<p><strong>Acquis BUT 1 :</strong> Maîtrise de Visual Studio Code comme environnement de développement principal pour coder, déboguer et organiser mes projets en C, Python, Bash et Web.</p>`,
+                cyber: "Utilisation d'extensions d'analyse statique de code et de gestion de versions Git pour maintenir des développements propres et sécurisés."
+            },
+            'bash': {
+                title: 'Bash — Automatisation Système',
+                badge: 'INFORMATIQUE & DÉVELOPPEMENT',
+                iconHtml: '<svg class="w-9 h-9" viewBox="0 0 64 64" fill="none"><rect x="8" y="12" width="48" height="40" rx="8" fill="#0F172A" stroke="#34D399" stroke-width="2.5"/><polyline points="17,31 25,36 17,41" stroke="#4ADE80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="29" y1="41" x2="41" y2="41" stroke="#A7F3D0" stroke-width="3.2" stroke-linecap="round"/></svg>',
+                body: `<p><strong>Acquis BUT 1 :</strong> Écriture de scripts Bash sous Linux Debian pour automatiser les tâches d'administration récurrentes, le tri de données et le diagnostic réseau.</p>`,
+                cyber: "Création de scripts d'audit automatique de configuration et de vérification de conformité système en BUT 2."
+            },
+            'web': {
+                title: 'HTML5, CSS3 & JavaScript — Web & APIs',
+                badge: 'INFORMATIQUE & DÉVELOPPEMENT',
+                iconHtml: '<svg class="w-9 h-9" viewBox="0 0 64 64" fill="none"><polygon points="14,10 50,10 46.5,48 32,53 17.5,48" fill="#F97316"/><polyline points="25,25 19,31 25,37" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="39,25 45,31 39,37" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                body: `<p><strong>Acquis BUT 1 :</strong> Création de sites responsives (HTML5, CSS3, JavaScript) avec intégration d'APIs REST et déploiement sur serveur web.</p>`,
+                cyber: "Compréhension des architectures web indispensable en BUT 2 pour identifier et corriger les failles OWASP Top 10 (XSS, injections, sécurisation HTTPS)."
+            },
+            'drawio': {
+                title: 'Draw.io — Conception & Modélisation',
+                badge: 'INFORMATIQUE & DÉVELOPPEMENT',
+                iconHtml: '<svg class="w-9 h-9" viewBox="0 0 64 64" fill="none"><path d="M32 23V32M32 32H18V39M32 32H46V39" stroke="#FCD34D" stroke-width="3" stroke-linecap="round"/><rect x="23" y="11" width="18" height="12" rx="3" fill="#F59E0B"/><rect x="10" y="39" width="16" height="12" rx="3" fill="#FB923C"/><rect x="38" y="39" width="16" height="12" rx="3" fill="#FB923C"/></svg>',
+                body: `<p><strong>Acquis BUT 1 :</strong> Modélisation d'algorithmes, de logigrammes et d'architectures système et réseau claires et normalisées avec Draw.io.</p>`,
+                cyber: "Cartographie des flux réseau, modélisation des menaces (Threat Modeling) et documentation rigoureuse des architectures sécurisées en BUT 2."
+            },
+            'maple': {
+                title: 'Maple — Modélisation Mathématique',
+                badge: 'TÉLÉCOMMUNICATIONS & ÉLECTRONIQUE',
+                iconHtml: '<svg class="w-9 h-9" viewBox="0 0 64 64" fill="none"><path d="M32 9L36 19L45 16L42 26L52 29L43 36L45 43H34V54H30V43H19L21 36L12 29L22 26L19 16L28 19L32 9Z" fill="#F43F5E" fill-opacity="0.85"/><path d="M10 49C16 41 22 57 32 49C42 41 48 57 54 49" stroke="#C084FC" stroke-width="3" stroke-linecap="round"/></svg>',
+                body: `<p><strong>Acquis BUT 1 :</strong> Modélisation logicielle sous Maple appliquée à l'analyse des signaux et des supports de transmission physiques (comme le câble coaxial).</p>`,
+                cyber: "Rigueur mathématique directement réinvestie en BUT 2 dans l'étude des mécanismes de cryptographie symétrique et asymétrique."
+            },
+            'telecom_lab': {
+                title: 'Électronique, Câblage & Supports Physiques',
+                badge: 'TÉLÉCOMMUNICATIONS & ÉLECTRONIQUE',
+                iconHtml: '<svg class="w-9 h-9" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" stroke="#F472B6" stroke-width="3.5"/><circle cx="32" cy="32" r="12" stroke="#E879F9" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="32" cy="32" r="5" fill="#F4A2B8"/></svg>',
+                body: `<p><strong>Acquis BUT 1 :</strong> Électronique fondamentale (composants, circuits, étude des signaux), codage de l'information, analyse expérimentale de câbles coaxiaux, conception de réseaux filaires normés et élaboration de devis industriels.</p>`,
+                cyber: "Sécurisation de la couche physique (couche 1 OSI) : protection contre les écoutes physiques, contrôle d'accès aux baies de brassage et intégrité des liaisons."
+            },
+            'softskills': {
+                title: 'Soft Skills — Rigueur & Adaptabilité Créative',
+                badge: 'QUALITÉS HUMAINES & MÉTHODOLOGIE',
+                iconHtml: '<svg class="w-9 h-9" viewBox="0 0 64 64" fill="none"><line x1="32" y1="32" x2="16" y2="16" stroke="#39FF14" stroke-width="2.2"/><line x1="32" y1="32" x2="48" y2="16" stroke="#38BDF8" stroke-width="2.2"/><line x1="32" y1="32" x2="16" y2="48" stroke="#F4A2B8" stroke-width="2.2"/><line x1="32" y1="32" x2="48" y2="48" stroke="#39FF14" stroke-width="2.2"/><circle cx="32" cy="32" r="7" fill="#39FF14"/><circle cx="16" cy="16" r="4.5" fill="#38BDF8"/><circle cx="48" cy="16" r="4.5" fill="#F4A2B8"/><circle cx="16" cy="48" r="4.5" fill="#E5B299"/><circle cx="48" cy="48" r="4.5" fill="#38BDF8"/></svg>',
+                body: `<p><strong>Rigueur Analytique :</strong> Capacité à structurer des systèmes complexes et à respecter des normes industrielles strictes.</p>
+                       <p><strong>Adaptabilité Créative :</strong> Aptitude à passer de la logique technique pure à la narration imaginaire pour innover.</p>
+                       <p><strong>Communication & Autonomie :</strong> Aisance à vulgariser des concepts techniques, clarté d'expression et proactivité dans la gestion de projets.</p>`,
+                cyber: "Atouts majeurs en cybersécurité pour rédiger des rapports d'audit compréhensibles par tous et s'adapter en continu aux nouvelles menaces."
+            }
+        };
+
+        function openToolModal(key) {
+            const data = toolsData[key];
+            if (!data) return;
+
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalCategoryBadge').innerText = data.badge;
+            document.getElementById('modalToolIcon').innerHTML = data.iconHtml;
+            document.getElementById('modalBody').innerHTML = data.body;
+            document.getElementById('modalCyberEvolution').innerText = data.cyber;
+
+            document.getElementById('skillsModal').classList.remove('hidden');
+        }
+
+        function closeSkillModal() {
+            document.getElementById('skillsModal').classList.add('hidden');
+        }
+
+        // 6. GRILLE COMPACTE DES 12 PROJETS + LIGHTBOX GALERIE PHOTO + MON RESSENTI
+        const projectsList = [
+            {
+                id: 'thales',
+                tag: 'Thales Alenia Space',
+                badgeColor: 'bg-cyber-accent text-cyber-dark',
+                title: 'Banc Avionique & Supervision Web',
+                shortDesc: 'Conception d’un système complet de capture et de visualisation pour un banc avionique, hébergé sur un Raspberry Pi 3.',
+                images: [
+                    { url: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800', caption: 'Architecture de liaison satellite / station sol' },
+                    { url: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&q=80&w=800', caption: 'Analyse des trames et intégrité du signal' }
+                ],
+                desc: 'Sur le plan technique, le projet s’est articulé autour d’une interface web d’abord maquetée en HTML/CSS, puis rendue dynamique en PHP avec une base de données SQL dédiée au stockage et à l’affichage des clichés. En parallèle, un script Python a permis d’interfacer l’environnement matériel (breadboard, capteur de luminosité, LED et résistances) directement avec l’application web.  <br><br> Le pilotage du projet a suivi une méthodologie industrielle rigoureuse : définition des rôles via une matrice RACI, planification des jalons à l’aide dun diagramme de Gantt et suivi collaboratif centralisé sur Notion, garantissant le respect strict des délais.',
+                feeling: 'Ce projet m’a permis d’explorer un nouvel environnement système tout en concrétisant les compétences techniques acquises durant ma première année de BUT Réseaux & Télécommunications. Plongée dans des conditions proches du monde professionnel, j’ai pu mesurer les exigences concrètes d’un projet d’envergure. Cette expérience a également été très riche sur le plan humain : travailler sous pression m’a autant rapprochée de certains coéquipiers qu’elle a révélé les défis de la dynamique de groupe, me faisant gagner en recul et en maturité professionnelle',
+                techs: ['Thales Alenia Space', 'Analyse Risques', 'PHP', 'HTML', 'CSS', 'Python', 'Exigences', 'NOTION', 'RACI', 'GANTT']
+            },
+            {
+                id: 'cisco-multisite',
+                tag: 'Réseaux Cisco',
+                badgeColor: 'bg-cyber-rosegold text-cyber-dark',
+                title: 'Architecture Multi-Sites Sécurisée : Segmentation VLAN, Routage OSPF & Filtrage ACL',
+                shortDesc: 'Plan d’adressage VLSM, segmentation par VLANs, routage dynamique OSPF et filtrage ACLs.',
+                images: [
+                    { url: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=800', caption: 'Topologie cœur de réseau et commutateurs' },
+                    { url: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&q=80&w=800', caption: 'Configuration VLANs et tables de routage OSPF' }
+                ],
+                desc: 'Conception et déploiement d’une architecture réseau complète destinée à interconnecter plusieurs sites distants d’une entreprise. Sur le plan de l’infrastructure locale, le réseau a été structuré par un plan d’adressage rigoureux et une segmentation avancée en VLANs, couplée au routage inter-VLAN (Router-on-a-Stick / commutateurs de niveau 3) afin d’isoler logiquement les différents services métiers et de limiter les domaines de diffusion.   <br><br> Pour garantir l’interconnexion dynamique et la haute disponibilité entre les sites distants, le protocole de routage dynamique OSPF multi-aire (aire backbone 0 et aires secondaires) a été mis en œuvre. Ce découpage hiérarchique permet d’optimiser la convergence du réseau, de réduire la taille des tables de routage et d’assurer la redondance des liens en cas de panne matérielle.',
+                feeling: 'J’ai adoré la rigueur demandée par ce projet : partir d’une feuille blanche, calculer chaque sous-réseau sans erreur et voir enfin tous les paquets circuler uniquement là où les règles de sécurité l’autorisent est extrêmement gratifiant.',
+                techs: ['Cisco IOS', 'OSPF', 'VLANs', 'ACLs', 'Subnetting IPv4/IPv6']
+            },
+            {
+                id: 'web-api',
+                tag: 'Développement Web',
+                badgeColor: 'bg-cyber-purple text-white',
+                title: 'Application Web & Intégration API',
+                shortDesc: 'Conception d’une interface web responsive connectée à des APIs REST et hébergée sur serveur.',
+                images: [
+                    { url: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800', caption: 'Interface front-end responsive HTML5/CSS3/JS' },
+                    { url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800', caption: 'Visualisation dynamique des données API' }
+                ],
+                desc: 'Développement complet d’un site web dynamique en HTML5, CSS3 et JavaScript intégrant des appels asynchrones vers des APIs externes, avec mise en place sur serveur web et sécurisation des échanges.',
+                feeling: 'Ce projet m’a permis d’allier mon côté créatif (design, ergonomie) à la logique technique pure. Comprendre comment le front-end dialogue avec un serveur m’aide aujourd’hui à mieux repérer les failles web.',
+                techs: ['HTML5', 'CSS3', 'JavaScript', 'REST API', 'Serveur Web']
+            },
+            {
+                id: 'homelab-audit',
+                tag: 'Projet Personnel',
+                badgeColor: 'bg-cyber-neon text-cyber-dark',
+                title: 'Homelab Cyber & Audit Domestique',
+                shortDesc: 'Infrastructure isolée sous VirtualBox, évaluation CPUstress et corrélation de charge réseau.',
+                images: [
+                    { url: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=800', caption: 'Environnement virtualisé multi-VM sous VirtualBox' },
+                    { url: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=800', caption: 'Monitoring CPUstress et inspection de flux' }
+                ],
+                desc: 'Création d’un laboratoire personnel sous VirtualBox permettant de tester le cloisonnement réseau, d’évaluer l’impact énergétique et matériel d’une infrastructure domestique via CPUstress, et d’analyser les comportements réseau associés.',
+                feeling: 'C’est mon terrain d’expérimentation favori en dehors des cours. Pouvoir casser, réparer, observer l’impact matériel d’une montée en charge et comprendre ce qui se passe sous le capot m’apporte une vraie autonomie.',
+                techs: ['VirtualBox', 'CPUstress', 'Wireshark', 'Segmentation', 'Audit']
+            },
+            {
+                id: 'wireshark-forensic',
+                tag: 'Analyse de Trames',
+                badgeColor: 'bg-cyber-accent text-cyber-dark',
+                title: 'Inspection TCP/IP & Capture Wireshark',
+                shortDesc: 'Analyse approfondie des protocoles réseau, détection d’anomalies et reconstitution de sessions.',
+                images: [
+                    { url: 'https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&q=80&w=800', caption: 'Capture et filtrage de paquets sous Wireshark' },
+                    { url: 'https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&q=80&w=800', caption: 'Analyse des en-têtes TCP, DNS et HTTP' }
+                ],
+                desc: 'Campagne d’analyse de captures réseau sous Wireshark pour décortiquer les échanges ARP, ICMP, DNS, TCP et HTTP, identifier les goulots d’étranglement et repérer les communications suspectes.',
+                feeling: 'J’aime beaucoup cet aspect "enquête policière" sur le réseau. Savoir lire une trame octet par octet enlève toute magie noire et donne un vrai contrôle pour diagnostiquer un incident.',
+                techs: ['Wireshark', 'TCP/IP', 'DNS/HTTP', 'Diagnostic', 'Filtres BPF']
+            },
+            {
+                id: 'bash-debian',
+                tag: 'Admin Linux',
+                badgeColor: 'bg-cyber-rosegold text-cyber-dark',
+                title: 'Automatisation & Hardening Debian',
+                shortDesc: 'Scripts Bash d’administration système, gestion des droits et durcissement de serveurs Linux.',
+                images: [
+                    { url: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&q=80&w=800', caption: 'Console d’administration Debian & scripts Bash' },
+                    { url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800', caption: 'Automatisation de la surveillance système' }
+                ],
+                desc: 'Développement de scripts Bash sous Linux Debian pour automatiser la création d’utilisateurs, l’audit des permissions, la sauvegarde des configurations et le durcissement des services exposés.',
+                feeling: 'Au début, le terminal Linux demande de la discipline, mais une fois maîtrisé, automatiser en quelques lignes Bash ce qui prendrait une heure à la main est un vrai plaisir.',
+                techs: ['Linux Debian', 'Bash', 'SSH', 'Hardening', 'Cron']
+            },
+            {
+                id: 'https-tls',
+                tag: 'Sécurité Web',
+                badgeColor: 'bg-cyber-purple text-white',
+                title: 'Déploiement Serveur Web & TLS',
+                shortDesc: 'Mise en production sécurisée avec certificats SSL/TLS et configuration des en-têtes HTTP.',
+                images: [
+                    { url: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&q=80&w=800', caption: 'Configuration HTTPS et chiffrement des flux' },
+                    { url: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=80&w=800', caption: 'Validation des certificats et redirection sécurisée' }
+                ],
+                desc: 'Installation et configuration d’un serveur web sous Linux avec génération de certificats, activation du protocole HTTPS et vérification des échanges chiffrés.',
+                feeling: 'Ce travail m’a permis de concrétiser la cryptographie appliquée : passer du petit cadenas dans le navigateur à la compréhension réelle de la poignée de main TLS.',
+                techs: ['HTTPS / TLS', 'Certificats', 'Debian', 'Sécurité Réseau']
+            },
+            {
+                id: 'maple-coaxial',
+                tag: 'Télécoms',
+                badgeColor: 'bg-cyber-accent text-cyber-dark',
+                title: 'Étude Coaxiale & Modélisation Maple',
+                shortDesc: 'Analyse expérimentale des propriétés physiques d’un câble coaxial et simulation sous Maple.',
+                images: [
+                    { url: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800', caption: 'Mesures physiques sur ligne de transmission coaxiale' },
+                    { url: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=800', caption: 'Modélisation mathématique de l’atténuation sous Maple' }
+                ],
+                desc: 'Caractérisation expérimentale en laboratoire des paramètres linéiques et de l’atténuation d’un câble coaxial, couplée à une modélisation mathématique complète sous le logiciel Maple.',
+                feeling: 'Grâce à ma formation scientifique en mathématiques et physique, j’ai beaucoup apprécié relier les mesures réelles prises en laboratoire aux courbes théoriques modélisées sur Maple.',
+                techs: ['Maple', 'Câble Coaxial', 'Physique du Signal', 'Mesures Labo']
+            },
+            {
+                id: 'cablage-devis',
+                tag: 'Infrastructure',
+                badgeColor: 'bg-cyber-rosegold text-cyber-dark',
+                title: 'Câblage Normé & Devis Industriel',
+                shortDesc: 'Conception d’une infrastructure filaire complète, respect des normes et chiffrage matériel.',
+                images: [
+                    { url: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&q=80&w=800', caption: 'Brassage en baie et respect des normes VDI' },
+                    { url: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=800', caption: 'Élaboration du cahier des charges et devis industriel' }
+                ],
+                desc: 'Étude d’implantation d’un réseau filaire d’entreprise : choix des catégories de câbles, respect des distances réglementaires et des normes en vigueur, et rédaction d’un devis industriel détaillé.',
+                feeling: 'Ce projet m’a apporté une vision très concrète du terrain et de la gestion de projet : un bon ingénieur ou technicien cyber doit aussi connaître les contraintes matérielles et budgétaires.',
+                techs: ['Normes Câblage', 'Baies VDI', 'Devis Industriel', 'Architecture']
+            },
+            {
+                id: 'cli-python-c',
+                tag: 'Programmation',
+                badgeColor: 'bg-cyber-purple text-white',
+                title: 'Outils de Diagnostic en Python & C',
+                shortDesc: 'Développement d’utilitaires en ligne de commande pour le calcul réseau et l’analyse de ports.',
+                images: [
+                    { url: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&q=80&w=800', caption: 'Développement sous VS Code en C et Python' },
+                    { url: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=800', caption: 'Exécution des scripts d’analyse réseau en CLI' }
+                ],
+                desc: 'Conception sous Visual Studio Code d’applications en langages C et Python dédiées au calcul de masques de sous-réseaux, au contrôle d’intégrité de fichiers et au diagnostic de connectivité.',
+                feeling: 'Coder mes propres outils m’a appris à ne pas dépendre uniquement des logiciels existants et à comprendre exactement comment fonctionne un programme derrière son interface.',
+                techs: ['Python', 'Langage C', 'VS Code', 'Algorithmique', 'Sockets']
+            },
+            {
+                id: 'codage-signal',
+                tag: 'Électronique',
+                badgeColor: 'bg-cyber-neon text-cyber-dark',
+                title: 'Codage & Traitement du Signal',
+                shortDesc: 'Étude théorique et pratique des circuits de mise en forme et du codage de l’information.',
+                images: [
+                    { url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800', caption: 'Étude des composants et circuits électroniques' },
+                    { url: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80&w=800', caption: 'Visualisation des signaux codés à l’oscilloscope' }
+                ],
+                desc: 'Travaux pratiques sur les composants électroniques fondamentaux, l’analyse fréquentielle et les techniques de codage en ligne permettant de transmettre fiablements l’information numérique.',
+                feeling: 'Manipuler les composants et visualiser le codage binaire directement sur l’oscilloscope donne du sens à tout ce qui se passe au niveau physique d’un réseau.',
+                techs: ['Électronique', 'Codage Signal', 'Oscilloscope', 'Télécoms']
+            },
+            {
+                id: 'modelisation-drawio',
+                tag: 'Architecture',
+                badgeColor: 'bg-cyber-accent text-cyber-dark',
+                title: 'Modélisation Système avec Draw.io',
+                shortDesc: 'Formalisation d’algorithmes, de flux réseau et d’architectures fonctionnelles documentées.',
+                images: [
+                    { url: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&q=80&w=800', caption: 'Schémas d’architecture logique et flux sécurisés' },
+                    { url: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&q=80&w=800', caption: 'Logigrammes algorithmiques réalisés sur Draw.io' }
+                ],
+                desc: 'Conception rigoureuse de schémas d’architecture système, de diagrammes de flux réseau et d’organigrammes algorithmiques sous Draw.io pour documenter et sécuriser les projets techniques.',
+                feeling: 'Dessiner une architecture avant de la configurer me permet de clarifier mes idées, d’éviter les oublis de sécurité et de communiquer efficacement avec mon équipe.',
+                techs: ['Draw.io', 'Modélisation', 'Documentation', 'Architecture']
+            }
+        ];
+
+        // Render compact 12-project cards
+        const projectsGrid = document.getElementById('projectsGrid');
+        projectsList.forEach((proj, index) => {
+            const card = document.createElement('div');
+            card.className = 'glass-panel rounded-2xl overflow-hidden glass-panel-hover flex flex-col justify-between cursor-pointer group border border-white/10';
+            card.onclick = () => openProjectModal(index);
+            card.innerHTML = `
+                <div>
+                    <div class="relative h-32 overflow-hidden bg-cyber-dark">
+                        <img src="${proj.images[0].url}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-85">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#131722] via-transparent to-transparent"></div>
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[9px] font-mono font-bold ${proj.badgeColor}">
+                            ${proj.tag}
+                        </span>
+                        <span class="absolute bottom-2 right-2.5 text-[10px] font-mono text-slate-300 bg-black/60 px-2 py-0.5 rounded-full">
+                            <i class="fa-regular fa-images mr-1"></i>${proj.images.length}
+                        </span>
+                    </div>
+                    <div class="p-4 space-y-1.5">
+                        <h3 class="text-sm font-bold text-white group-hover:text-cyber-rosegold transition-colors line-clamp-1">
+                            ${proj.title}
+                        </h3>
+                        <p class="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
+                            ${proj.shortDesc}
+                        </p>
+                    </div>
+                </div>
+                <div class="px-4 py-2.5 border-t border-white/5 bg-black/25 flex items-center justify-between text-[10px] font-mono">
+                    <span class="text-slate-400 group-hover:text-white transition-colors">Ouvrir galerie</span>
+                    <span class="text-cyber-accent font-bold">#${String(index + 1).padStart(2, '0')}</span>
+                </div>
+            `;
+            projectsGrid.appendChild(card);
+        });
+
+        let activeProjectIdx = 0;
+        let activeProjectImgIdx = 0;
+
+        function openProjectModal(idx) {
+            activeProjectIdx = idx;
+            activeProjectImgIdx = 0;
+            const proj = projectsList[idx];
+
+            document.getElementById('projModalTag').innerText = `PROJET #${String(idx + 1).padStart(2, '0')} — ${proj.tag}`;
+            document.getElementById('projModalTitle').innerText = proj.title;
+            document.getElementById('projModalDesc').innerHTML = proj.desc;
+            document.getElementById('projModalFeeling').innerText = `« ${proj.feeling} »`;
+
+            let techHtml = '';
+            proj.techs.forEach(t => {
+                techHtml += `<span class="px-3 py-1 rounded-full text-[11px] font-mono bg-cyber-card border border-white/10 text-cyber-rosegold">${t}</span>`;
+            });
+            document.getElementById('projModalTechs').innerHTML = techHtml;
+
+            updateProjectGallery();
+            document.getElementById('projectModal').classList.remove('hidden');
+        }
+
+        function updateProjectGallery() {
+            const proj = projectsList[activeProjectIdx];
+            const currentImg = proj.images[activeProjectImgIdx];
+            document.getElementById('projModalImg').src = currentImg.url;
+            document.getElementById('projModalCaption').innerText = `« ${currentImg.caption} »`;
+            document.getElementById('projModalImgIndex').innerText = `${activeProjectImgIdx + 1} / ${proj.images.length}`;
+        }
+
+        function nextProjectImage() {
+            const proj = projectsList[activeProjectIdx];
+            activeProjectImgIdx = (activeProjectImgIdx + 1) % proj.images.length;
+            updateProjectGallery();
+        }
+
+        function prevProjectImage() {
+            const proj = projectsList[activeProjectIdx];
+            activeProjectImgIdx = (activeProjectImgIdx - 1 + proj.images.length) % proj.images.length;
+            updateProjectGallery();
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.add('hidden');
+        }
+
+        // 7. PASSIONS MODAL LOGIC
+        const passionsData = {
+            'sport': {
+                tag: 'PASSION 01 • ÉNERGIE & PERSÉVÉRANCE',
+                title: 'Le Sport',
+                img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&q=80&w=900',
+                desc: 'Pratiquer une activité sportive régulière est mon exutoire essentiel. C’est un espace où l’on apprend à repousser ses limites, à rester constante dans l’effort et à garder le cap même lorsque la fatigue se fait sentir.',
+                link: 'En cybersécurité comme dans le sport, la régularité et le sang-froid font la différence lors d’une investigation longue ou d’une résolution d’incident critique.'
+            },
+            'lecture': {
+                tag: 'PASSION 02 • CURIOSITÉ & ANALYSE',
+                title: 'La Lecture',
+                img: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=900',
+                desc: 'De la littérature contemporaine aux récits d’anticipation technologique, la lecture nourrit ma curiosité intellectuelle et m’offre une véritable bulle d’évasion et de réflexion.',
+                link: 'Elle développe ma capacité de concentration, mon esprit de synthèse et ma facilité à rédiger des rapports techniques clairs et structurés.'
+            },
+            'dessin': {
+                tag: 'PASSION 03 • CRÉATIVITÉ & PRÉCISION',
+                title: 'Le Dessin',
+                img: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&q=80&w=900',
+                desc: 'Le dessin m’apprend à observer chaque détail, à équilibrer les proportions et à donner forme à une idée abstraite sur le papier. C’est ma façon d’exprimer ma sensibilité artistique.',
+                link: 'Cette double casquette technique et créative me permet de concevoir des schémas d’architecture lisibles et d’aborder les problèmes sous un angle innovant.'
+            },
+            'voyage': {
+                tag: 'PASSION 04 • OUVERTURE & ADAPTATION',
+                title: 'Le Voyage',
+                img: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&q=80&w=900',
+                desc: 'Explorer de nouveaux horizons, découvrir d’autres cultures et s’adapter à des environnements inconnus est une source inépuisable d’inspiration et d’ouverture d’esprit.',
+                link: 'Le voyage forge une grande autonomie et une agilité précieuse pour s’intégrer rapidement dans de nouvelles équipes et infrastructures techniques.'
+            }
+        };
+
+        function openPassionModal(key) {
+            const p = passionsData[key];
+            if (!p) return;
+            document.getElementById('passionModalTag').innerText = p.tag;
+            document.getElementById('passionModalTitle').innerText = p.title;
+            document.getElementById('passionModalImg').src = p.img;
+            document.getElementById('passionModalDesc').innerText = p.desc;
+            document.getElementById('passionModalLink').innerText = p.link;
+            document.getElementById('passionModal').classList.remove('hidden');
+        }
+
+        function closePassionModal() {
+            document.getElementById('passionModal').classList.add('hidden');
+        }
+
+        // Close modals on Escape key or backdrop click
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeSkillModal();
+                closeProjectModal();
+                closePassionModal();
+            }
+        });
+
+        ['skillsModal', 'projectModal', 'passionModal'].forEach(modalId => {
+            const el = document.getElementById(modalId);
+            el.addEventListener('click', (e) => {
+                if (e.target === el) el.classList.add('hidden');
+            });
+        });
+
+        // 8. TERMINAL COMMANDS LOGIC
+        const terminalOutput = document.getElementById('terminalOutput');
+        const terminalInput = document.getElementById('terminalInput');
+
+        const termCommands = {
+            'help': `<span class="text-cyber-accent">Commandes disponibles :</span><br>
+                    - <b class="text-white">scan</b> : Lancer un scan de ports de démonstration<br>
+                    - <b class="text-white">ping</b> : Tester la réactivité d'une passerelle<br>
+                    - <b class="text-white">modules</b> : Afficher les matières du BUT 2 R&T Cyber<br>
+                    - <b class="text-white">whoami</b> : Profil de l'étudiante<br>
+                    - <b class="text-white">clear</b> : Effacer la console`,
+            'whoami': `<span class="text-cyber-rosegold">Manel AMRANI</span> — Étudiante en BUT 2 Réseaux & Télécommunications (Spécialité Cybersécurité)`,
+            'modules': `<span class="text-cyber-purple">Domaines & Matières Clés :</span><br>
+                    [+] Réseaux & Infrastructures (Wireshark, Cisco, VirtualBox)<br>
+                    [+] Informatique & Développement (Python, C, Linux Debian, Bash, Web)<br>
+                    [+] Télécoms & Électronique (Signaux, Coaxial, Maple, Câblage)<br>
+                    [+] Spécialisation Cybersécurité (Hardening, Audits, Supervision)`,
+            'ping': `<span class="text-amber-400">PING 10.0.4.1 (gateway) 56(84) bytes of data.</span><br>
+                    64 bytes from 10.0.4.1: icmp_seq=1 ttl=64 time=0.34 ms<br>
+                    64 bytes from 10.0.4.1: icmp_seq=2 ttl=64 time=0.29 ms<br>
+                    <span class="text-cyber-neon">2 packets transmitted, 0% packet loss</span>`,
+            'scan': `<span class="text-cyber-accent">Analyse du segment local 192.168.1.0/24...</span><br>
+                    PORT     STATE SERVICE<br>
+                    22/tcp   <span class="text-cyber-neon">OPEN</span>  ssh<br>
+                    80/tcp   <span class="text-cyber-neon">OPEN</span>  http<br>
+                    443/tcp  <span class="text-cyber-neon">OPEN</span>  https<br>
+                    <span class="text-cyber-rosegold">Scan terminé : aucun port critique exposé.</span>`
+        };
+
+        function appendOutput(text) {
+            const line = document.createElement('div');
+            line.className = 'mt-2 border-l-2 border-cyber-accent/40 pl-2';
+            line.innerHTML = text;
+            terminalOutput.appendChild(line);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+
+        function runCommand(cmd) {
+            cmd = cmd.trim().toLowerCase();
+            if (cmd === 'clear') {
+                terminalOutput.innerHTML = `<div class="text-slate-400">Console réinitialisée. Tapez <span class="text-cyber-accent font-bold">'help'</span>.</div>`;
+                return;
+            }
+
+            appendOutput(`<span class="text-cyber-rosegold">manel@rt-cyber-lab:~#</span> <span class="text-white">${cmd}</span>`);
+
+            if (termCommands[cmd]) {
+                setTimeout(() => appendOutput(termCommands[cmd]), 180);
+            } else {
+                setTimeout(() => appendOutput(`<span class="text-rose-400">Commande non reconnue : '${cmd}'. Tapez 'help'.</span>`), 180);
+            }
+        }
+
+        function handleCustomCommand(e) {
+            e.preventDefault();
+            const val = terminalInput.value;
+            if (val) {
+                runCommand(val);
+                terminalInput.value = '';
+            }
+        }
+
+        // 9. COPY TO CLIPBOARD
+        function copyToClipboard(text, btnElement) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const originalText = btnElement.innerText;
+            btnElement.innerText = 'Copié !';
+            btnElement.classList.add('bg-cyber-neon', 'text-black');
+
+            setTimeout(() => {
+                btnElement.innerText = originalText;
+                btnElement.classList.remove('bg-cyber-neon', 'text-black');
+            }, 2000);
+        }
+
+        // 10. FORM SUBMIT (Sans alert())
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('formFeedback');
+            feedback.innerText = '✓ Votre message a bien été transmis ! Merci pour votre prise de contact.';
+            feedback.classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
